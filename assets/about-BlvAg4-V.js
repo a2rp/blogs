@@ -1,0 +1,1 @@
+import{n as e}from"./index-BuyYnkXp.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`About`});export{n as default};
