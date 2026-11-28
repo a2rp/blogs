@@ -1,0 +1,1 @@
+import{n as e}from"./index-Bb-73ncm.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`Search`});export{n as default};
