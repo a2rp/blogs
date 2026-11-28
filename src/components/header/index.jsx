@@ -1,0 +1,166 @@
+import { useEffect, useRef, useState } from "react";
+import { NavLink } from "react-router-dom";
+import blogNavigation from "../../data/blogNavigation.js";
+import styles from "./styles.module.css";
+
+const headerLinks = [
+    { label: "Home", to: "/" },
+    { label: "About", to: "/about" },
+    { label: "Search", to: "/search" },
+];
+
+const Header = () => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
+    const [search, setSearch] = useState("");
+    const menuOpenRef = useRef(false);
+
+    useEffect(() => {
+        menuOpenRef.current = isMenuOpen;
+    }, [isMenuOpen]);
+
+    useEffect(() => {
+        let previousScrollY = window.scrollY;
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            const difference = currentScrollY - previousScrollY;
+
+            if (menuOpenRef.current || currentScrollY < 12) {
+                setIsVisible(true);
+            } else if (difference > 5) {
+                setIsVisible(false);
+            } else if (difference < -5) {
+                setIsVisible(true);
+            }
+
+            previousScrollY = currentScrollY;
+        };
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    useEffect(() => {
+        if (!isMenuOpen) return undefined;
+
+        const closeOnEscape = (event) => {
+            if (event.key === "Escape") setIsMenuOpen(false);
+        };
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        window.addEventListener("keydown", closeOnEscape);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", closeOnEscape);
+        };
+    }, [isMenuOpen]);
+
+    const normalizedSearch = search.trim().toLowerCase();
+    const visibleBlogs = blogNavigation.filter(({ title }) =>
+        title.toLowerCase().includes(normalizedSearch),
+    );
+
+    const closeMenu = () => setIsMenuOpen(false);
+
+    return (
+        <>
+            <header className={`${styles.header} ${isVisible || isMenuOpen ? "" : styles.hidden}`}>
+                <div className={styles.bar}>
+                    <NavLink to="/" end className={styles.logoLink} aria-label="Blogs home" onClick={closeMenu}>
+                        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Blogs logo" />
+                    </NavLink>
+
+                    <div className={styles.headerActions}>
+                        <nav className={styles.headerLinks} aria-label="Main navigation">
+                            {headerLinks.map(({ label, to }) => (
+                                <NavLink
+                                    key={to}
+                                    to={to}
+                                    className={({ isActive }) =>
+                                        `${styles.headerLink} ${isActive ? styles.headerLinkActive : ""}`
+                                    }
+                                >
+                                    {label}
+                                </NavLink>
+                            ))}
+                        </nav>
+
+                        <button
+                            type="button"
+                            className={`${styles.menuButton} ${isMenuOpen ? styles.menuButtonOpen : ""}`}
+                            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                            aria-expanded={isMenuOpen}
+                            aria-controls="site-navigation-drawer"
+                            onClick={() => setIsMenuOpen((open) => !open)}
+                        >
+                            {isMenuOpen ? (
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="m6 6 12 12M18 6 6 18" />
+                                </svg>
+                            ) : (
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M4 7h16M4 12h16M4 17h16" />
+                                </svg>
+                            )}
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <button
+                type="button"
+                className={`${styles.backdrop} ${isMenuOpen ? styles.backdropOpen : ""}`}
+                aria-label="Close navigation menu"
+                aria-hidden={!isMenuOpen}
+                tabIndex={isMenuOpen ? 0 : -1}
+                onClick={closeMenu}
+            />
+
+            <aside
+                id="site-navigation-drawer"
+                className={`${styles.drawer} ${isMenuOpen ? styles.drawerOpen : ""}`}
+                aria-label="Site navigation"
+                aria-hidden={!isMenuOpen}
+                inert={!isMenuOpen}
+            >
+                <nav className={styles.navigation}>
+                    <div className={styles.articlesHeading}>Articles</div>
+                    <label className={styles.searchLabel}>
+                        <span className={styles.visuallyHidden}>Filter articles</span>
+                        <input
+                            type="search"
+                            value={search}
+                            placeholder="Find an article"
+                            onChange={(event) => setSearch(event.target.value)}
+                        />
+                    </label>
+
+                    <ul className={styles.articleLinks}>
+                        {visibleBlogs.map(({ slug, title, publishedDate }) => (
+                            <li key={slug}>
+                                <NavLink
+                                    to={`/blog/${slug}`}
+                                    className={({ isActive }) =>
+                                        `${styles.link} ${styles.articleLink} ${isActive ? styles.active : ""}`
+                                    }
+                                    onClick={closeMenu}
+                                >
+                                    <span>{title}</span>
+                                    <time>{publishedDate}</time>
+                                </NavLink>
+                            </li>
+                        ))}
+                    </ul>
+
+                    {visibleBlogs.length === 0 && (
+                        <p className={styles.emptyState}>No articles match that search.</p>
+                    )}
+                </nav>
+            </aside>
+        </>
+    );
+};
+
+export default Header;
