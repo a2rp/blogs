@@ -1,3 +1,5 @@
+@import "./theme.css";
+
 /* Make element widths predictable by including padding and borders in width. */
 *,
 *::before,
@@ -23,6 +25,8 @@ body {
     min-width: 320px;
     min-height: 100vh;
     min-height: 100svh;
+    color: var(--color-text);
+    background: var(--color-background);
     line-height: 1.5;
     font-family:
         system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

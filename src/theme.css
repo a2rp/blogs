@@ -1,0 +1,27 @@
+/* Shared colors for the light and dark site themes. */
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
+    --color-background: #f8fafc;
+    --color-surface: #fff;
+    --color-surface-muted: #f1f5f9;
+    --color-text: #172033;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+    --color-primary: #2563eb;
+    --color-primary-contrast: #fff;
+    --color-shadow: rgb(15 23 42 / 10%);
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #0b1220;
+    --color-surface: #111827;
+    --color-surface-muted: #1e293b;
+    --color-text: #dbe4f0;
+    --color-text-muted: #aab7c9;
+    --color-border: #263244;
+    --color-primary: #93c5fd;
+    --color-primary-contrast: #0b1220;
+    --color-shadow: rgb(15 23 42 / 24%);
+}

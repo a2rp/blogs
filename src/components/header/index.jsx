@@ -9,15 +9,28 @@ const headerLinks = [
     { label: "Search", to: "/search" },
 ];
 
+const getInitialTheme = () => {
+    const savedTheme = window.localStorage.getItem("blogs-theme");
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
+
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
     const [search, setSearch] = useState("");
+    const [theme, setTheme] = useState(getInitialTheme);
     const menuOpenRef = useRef(false);
 
     useEffect(() => {
         menuOpenRef.current = isMenuOpen;
     }, [isMenuOpen]);
+
+    useEffect(() => {
+        document.documentElement.dataset.theme = theme;
+        window.localStorage.setItem("blogs-theme", theme);
+    }, [theme]);
 
     useEffect(() => {
         let previousScrollY = window.scrollY;
@@ -157,6 +170,22 @@ const Header = () => {
                     {visibleBlogs.length === 0 && (
                         <p className={styles.emptyState}>No articles match that search.</p>
                     )}
+
+                    <div className={styles.themeToggleRow}>
+                        <span className={styles.themeToggleLabel}>
+                            {theme === "dark" ? "Dark theme" : "Light theme"}
+                        </span>
+                        <button
+                            type="button"
+                            className={styles.themeSwitch}
+                            role="switch"
+                            aria-label="Dark theme"
+                            aria-checked={theme === "dark"}
+                            onClick={() => setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")}
+                        >
+                            <span className={styles.themeSwitchThumb} />
+                        </button>
+                    </div>
                 </nav>
             </aside>
         </>

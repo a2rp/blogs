@@ -1,7 +1,7 @@
 .footer {
-    color: #dbe4f0;
-    background: #111827;
-    border-top: 1px solid #263244;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
 
     .container {
         width: min(100% - 2rem, 76rem);
@@ -19,7 +19,7 @@
         display: inline-flex;
         align-items: center;
         gap: .75rem;
-        color: #fff;
+        color: var(--color-text);
         font-size: 1.35rem;
         font-weight: 750;
         letter-spacing: -.03em;
@@ -32,7 +32,7 @@
 
         &:focus-visible {
             border-radius: .35rem;
-            outline: 2px solid #93c5fd;
+            outline: 2px solid var(--color-primary);
             outline-offset: 4px;
         }
     }
@@ -40,14 +40,14 @@
     .brand p {
         max-width: 27rem;
         margin-top: 1rem;
-        color: #aab7c9;
+        color: var(--color-text-muted);
         line-height: 1.75;
     }
 
     .linkGroup {
         h2 {
             margin-bottom: 1rem;
-            color: #fff;
+            color: var(--color-text);
             font-size: .85rem;
             font-weight: 700;
             letter-spacing: .08em;
@@ -63,19 +63,19 @@
             display: inline-flex;
             align-items: center;
             gap: .4rem;
-            color: #aab7c9;
+            color: var(--color-text-muted);
             line-height: 1.5;
             text-decoration: none;
             transition: color 150ms ease;
 
             &:hover,
             &:global(.active) {
-                color: #93c5fd;
+                color: var(--color-primary);
             }
 
             &:focus-visible {
                 border-radius: .25rem;
-                outline: 2px solid #93c5fd;
+                outline: 2px solid var(--color-primary);
                 outline-offset: 3px;
             }
         }
@@ -88,8 +88,8 @@
         justify-content: space-between;
         gap: 1rem;
         padding-block: 1rem;
-        color: #aab7c9;
-        border-top: 1px solid #263244;
+        color: var(--color-text-muted);
+        border-top: 1px solid var(--color-border);
         font-size: .875rem;
     }
 
@@ -97,17 +97,17 @@
         display: inline-flex;
         align-items: center;
         gap: .45rem;
-        color: #dbe4f0;
+        color: var(--color-text);
         text-decoration: none;
         transition: color 150ms ease;
 
         &:hover {
-            color: #93c5fd;
+            color: var(--color-primary);
         }
 
         &:focus-visible {
             border-radius: .25rem;
-            outline: 2px solid #93c5fd;
+            outline: 2px solid var(--color-primary);
             outline-offset: 3px;
         }
     }

@@ -3,10 +3,10 @@
     z-index: 1000;
     inset: 0 0 auto;
     height: 4.5rem;
-    color: #172033;
-    background: #fff;
-    border-bottom: 1px solid #e2e8f0;
-    box-shadow: 0 4px 18px rgb(15 23 42 / 8%);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 4px 18px var(--color-shadow);
     transform: translateY(0);
     transition: transform 220ms ease;
 
@@ -39,7 +39,7 @@
         }
 
         &:focus-visible {
-            outline: 3px solid #2563eb;
+            outline: 3px solid var(--color-primary);
             outline-offset: 3px;
         }
     }
@@ -66,12 +66,12 @@
 
         &:hover,
         &.headerLinkActive {
-            color: #2563eb;
+            color: var(--color-primary);
         }
 
         &:focus-visible {
             border-radius: .25rem;
-            outline: 3px solid #2563eb;
+            outline: 3px solid var(--color-primary);
             outline-offset: 3px;
         }
     }
@@ -83,15 +83,16 @@
         align-items: center;
         justify-content: center;
         color: inherit;
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
+        background: var(--color-surface-muted);
+        border: 1px solid var(--color-border);
         border-radius: .75rem;
         transition: background-color 160ms ease, color 160ms ease;
 
         &:hover,
         &.menuButtonOpen {
-            color: #fff;
-            background: #172033;
+            color: var(--color-primary-contrast);
+            background: var(--color-primary);
+            border-color: var(--color-primary);
         }
 
         svg {
@@ -104,7 +105,7 @@
         }
 
         &:focus-visible {
-            outline: 3px solid #2563eb;
+            outline: 3px solid var(--color-primary);
             outline-offset: 3px;
         }
     }
@@ -131,10 +132,10 @@
     inset: 4.5rem 0 0 auto;
     display: flex;
     width: min(28rem, 100%);
-    color: #172033;
-    background: #fff;
-    border-left: 1px solid #e2e8f0;
-    box-shadow: -16px 0 40px rgb(15 23 42 / 14%);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
+    box-shadow: -16px 0 40px var(--color-shadow);
     transform: translateX(105%);
     transition: transform 240ms ease;
 
@@ -173,19 +174,19 @@
 
         &:hover,
         &:global(.active) {
-            background: #f1f5f9;
-            border-color: #e2e8f0;
+            background: var(--color-surface-muted);
+            border-color: var(--color-border);
         }
 
         &:focus-visible {
-            outline: 3px solid #2563eb;
+            outline: 3px solid var(--color-primary);
             outline-offset: 2px;
         }
     }
 
     .articlesHeading {
         margin: 1.4rem 0 .65rem;
-        color: #64748b;
+        color: var(--color-text-muted);
         font-size: .75rem;
         font-weight: 700;
         letter-spacing: .1em;
@@ -197,18 +198,19 @@
         min-height: 2.75rem;
         margin-bottom: .65rem;
         padding: .6rem .8rem;
-        color: inherit;
-        background: #fff;
-        border: 1px solid #cbd5e1;
+        color: var(--color-text);
+        background: var(--color-background);
+        border: 1px solid var(--color-border);
         border-radius: .65rem;
 
         &:focus-visible {
-            outline: 3px solid #2563eb;
+            outline: 3px solid var(--color-primary);
             outline-offset: 2px;
         }
     }
 
     .articleLinks {
+        flex: 1 1 auto;
         min-height: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -225,15 +227,70 @@
         }
 
         time {
-            color: #64748b;
+            color: var(--color-text-muted);
             font-size: .75rem;
         }
     }
 
     .emptyState {
         padding: 1rem .25rem;
-        color: #64748b;
+        color: var(--color-text-muted);
         text-align: center;
+    }
+
+    .themeToggleRow {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: auto;
+        padding: 1rem .25rem .15rem;
+        color: var(--color-text);
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .themeToggleLabel {
+        font-size: .9rem;
+        font-weight: 600;
+    }
+
+    .themeSwitch {
+        position: relative;
+        width: 3rem;
+        height: 1.75rem;
+        flex: 0 0 auto;
+        padding: .2rem;
+        background: var(--color-border);
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background-color 160ms ease, border-color 160ms ease;
+
+        &[aria-checked="true"] {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+    }
+
+    .themeSwitchThumb {
+        display: block;
+        width: 1.2rem;
+        height: 1.2rem;
+        background: var(--color-surface);
+        border-radius: 50%;
+        box-shadow: 0 1px 3px rgb(15 23 42 / 25%);
+        transition: transform 160ms ease;
+    }
+
+    .themeSwitch[aria-checked="true"] .themeSwitchThumb {
+        transform: translateX(1.2rem);
     }
 }
 
