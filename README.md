@@ -1,16 +1,99 @@
-# React + Vite
+# Blogs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern blog website built with React and Vite, designed to share articles, tutorials, technical insights, ideas, and experiences across various topics.
 
-Currently, two official plugins are available:
+## Live Website
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- https://a2rp.github.io/blogs/
 
-## React Compiler
+## Objectives
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Publish technical articles and tutorials.
+- Share knowledge, ideas, and personal experiences.
+- Explore programming, technology, and software development.
+- Build an organized and accessible collection of content.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- Vite
+- JavaScript
+- React Router
+- HTML5
+- CSS3
+- GitHub Pages
+
+## Getting Started
+
+Clone the repository:
+
+    git clone https://github.com/a2rp/blogs.git
+
+Navigate to the project directory:
+
+    cd blogs
+
+Install dependencies:
+
+    npm install
+
+Start the development server:
+
+    npm run dev
+
+## Production Build
+
+Generate the production build:
+
+    npm run build
+
+Preview the production build:
+
+    npm run preview
+
+## Deployment
+
+Deploy the website to GitHub Pages:
+
+    npm run deploy
+
+## Future Enhancements
+
+- Blog categories and subcategories
+- Search and filtering
+- Tags and related articles
+- Table of contents
+- Reading time estimation
+- Markdown-based articles
+- Code syntax highlighting
+- Bookmarking
+- Social sharing
+- Dark and light themes
+- SEO optimization
+- RSS feed
+
+## License
+
+This project is licensed under the MIT License.
+
+## Author
+
+**Ashish Ranjan**
+
+Full-Stack Web Developer
+
+## Links
+
+- Portfolio: https://www.ashishranjan.net/
+- GitHub: https://github.com/a2rp
+- CodePen: https://codepen.io/ash1198
+- LinkedIn: https://www.linkedin.com/in/aashishranjan
+- Facebook: https://www.facebook.com/theash.ashish/
+- YouTube: https://www.youtube.com/@ashishranjan-ashz?sub_confirmation=1
+- Email: [ash.ranjan09@gmail.com](mailto:ash.ranjan09@gmail.com)
+
+## Support
+
+- Support: https://a2rp-donation-page.netlify.app/
+- Buy Me a Coffee: https://buymeacoffee.com/a2rp
+- Patreon: https://www.patreon.com/a2rp
