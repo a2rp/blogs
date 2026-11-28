@@ -1,8 +1,10 @@
+import process from "node:process";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig(({ command }) => ({
-    base: command === "build" ? "/blogs/" : "/",
+    // GitHub Pages hosts this repo under /blogs; Vercel hosts it at the domain root.
+    base: command === "build" && process.env.VERCEL !== "1" ? "/blogs/" : "/",
 
     plugins: [react()],
 
