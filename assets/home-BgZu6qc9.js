@@ -1,0 +1,1 @@
+import{n as e}from"./index-DeQRjsRm.js";var t=e(),n=()=>(0,t.jsx)(`div`,{children:`Home`});export{n as default};
