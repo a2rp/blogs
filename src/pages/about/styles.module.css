@@ -1,0 +1,80 @@
+.page { width: min(100% - 2rem, 76rem); margin-inline: auto; padding-block: clamp(2.5rem, 6vw, 5rem) 5rem; color: var(--color-text); }
+.hero { display: grid; min-height: 35rem; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(20rem, .8fr); gap: clamp(2rem, 7vw, 6rem); }
+.intro { max-width: 43rem; }
+.eyebrow { display: inline-flex; padding: .45rem .75rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-primary); font-size: .76rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.intro h1 { margin: 1.15rem 0 1rem; color: var(--color-text); font-size: clamp(3rem, 7vw, 5.5rem); letter-spacing: -.07em; line-height: .98; text-wrap: balance; }
+.lead { max-width: 39rem; margin: 0 0 1rem; color: var(--color-text); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 550; line-height: 1.6; }
+.bodyCopy { max-width: 40rem; margin: 0; color: var(--color-text-muted); font-size: 1rem; line-height: 1.8; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.primaryAction, .secondaryAction { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .55rem; padding: .7rem 1rem; border: 1px solid var(--color-border); border-radius: .75rem; font-weight: 700; text-decoration: none; transition: transform .18s ease, background-color .18s ease, border-color .18s ease; }
+.primaryAction { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-primary-contrast); }
+.secondaryAction { background: var(--color-surface); color: var(--color-text); }
+.primaryAction:hover, .secondaryAction:hover { transform: translateY(-2px); }
+.secondaryAction:hover { border-color: var(--color-primary); background: var(--color-surface-muted); }
+
+.profileVisual { position: relative; display: grid; min-height: 29rem; place-items: center; isolation: isolate; }
+.visualOrb { position: absolute; z-index: -1; width: min(27rem, 95%); aspect-ratio: 1; border: 1px solid var(--color-border); border-radius: 50%; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-primary) 16%, var(--color-background)), transparent 68%); }
+.visualOrb::before, .visualOrb::after { position: absolute; border: 1px dashed var(--color-border); border-radius: 50%; content: ""; }
+.visualOrb::before { inset: 10%; }
+.visualOrb::after { inset: 23%; }
+.profileCard { position: relative; display: flex; width: min(19rem, 75%); min-height: 23rem; flex-direction: column; justify-content: space-between; padding: 1.2rem; transform: rotate(-4deg); border: 1px solid var(--color-border); border-radius: 1.2rem; background: var(--color-surface); box-shadow: 0 2rem 5rem var(--color-shadow); }
+.cardBrand { display: flex; align-items: center; gap: .5rem; color: var(--color-text-muted); font-size: .85rem; font-weight: 750; }
+.cardBrand img { width: 2rem; height: 2rem; object-fit: contain; }
+.monogram { color: var(--color-text); font-size: clamp(5rem, 10vw, 7rem); font-weight: 850; letter-spacing: -.12em; line-height: 1; }
+.monogram span { color: var(--color-primary); }
+.profileCard > p { margin: 0; color: var(--color-text-muted); font-size: 1.15rem; font-weight: 650; line-height: 1.5; }
+.location { display: inline-flex; align-items: center; gap: .45rem; padding-top: .85rem; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: .85rem; }
+.location svg { width: 1rem; height: 1rem; fill: none; stroke: var(--color-primary); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+.floatTag { position: absolute; padding: .65rem .85rem; border: 1px solid var(--color-border); border-radius: .75rem; background: var(--color-surface); box-shadow: 0 .8rem 2rem var(--color-shadow); color: var(--color-text-muted); font-size: .8rem; font-weight: 700; }
+.floatTagTop { top: 17%; right: 0; transform: rotate(4deg); }
+.floatTagBottom { bottom: 14%; left: 0; transform: rotate(-5deg); color: var(--color-primary); }
+
+.focus { padding-top: clamp(3rem, 8vw, 6rem); }
+.sectionHeading { display: flex; max-width: 46rem; flex-direction: column; align-items: flex-start; gap: .75rem; margin-bottom: 1.5rem; }
+.sectionHeading h2, .connectIntro h2 { margin: 0; color: var(--color-text); font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.12; text-wrap: balance; }
+.focusGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.focusCard { position: relative; min-height: 15rem; padding: 1.35rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); box-shadow: 0 .6rem 1.8rem var(--color-shadow); }
+.focusNumber { position: absolute; top: 1.3rem; right: 1.3rem; color: var(--color-text-muted); font-size: .78rem; font-weight: 700; opacity: .7; }
+.focusIcon { display: grid; width: 2.8rem; height: 2.8rem; margin-bottom: 1.35rem; place-items: center; border-radius: .85rem; background: var(--color-surface-muted); color: var(--color-primary); font-size: 1.35rem; font-weight: 800; }
+.focusCard h3 { margin: 0 0 .55rem; color: var(--color-text); font-size: 1.15rem; letter-spacing: -.02em; }
+.focusCard p { max-width: 32ch; margin: 0; color: var(--color-text-muted); line-height: 1.7; }
+
+.connect { display: grid; grid-template-columns: minmax(15rem, .75fr) minmax(0, 1.25fr); gap: clamp(2rem, 7vw, 6rem); margin-top: clamp(3.5rem, 8vw, 6rem); padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--color-border); border-radius: 1.2rem; background: var(--color-surface); box-shadow: 0 .8rem 2.4rem var(--color-shadow); }
+.connectIntro h2 { margin-top: .8rem; }
+.connectIntro p { margin: .75rem 0 1.25rem; color: var(--color-text-muted); line-height: 1.7; }
+.textLink { display: inline-flex; align-items: center; gap: .4rem; color: var(--color-primary); font-weight: 750; text-decoration: none; }
+.profileLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.profileLink { display: flex; min-width: 0; align-items: center; gap: .7rem; padding: .7rem; border: 1px solid var(--color-border); border-radius: .8rem; background: var(--color-background); color: var(--color-text); text-decoration: none; transition: border-color .18s ease, transform .18s ease, background-color .18s ease; }
+.profileLink:hover { transform: translateY(-2px); border-color: var(--color-primary); background: var(--color-surface-muted); }
+.profileMark { display: grid; width: 2.4rem; height: 2.4rem; flex: none; place-items: center; border-radius: .7rem; background: var(--color-surface-muted); color: var(--color-primary); font-size: .8rem; font-weight: 800; }
+.profileLinkText { display: grid; min-width: 0; gap: .15rem; }
+.profileLinkText strong { font-size: .87rem; }
+.profileLinkText > span { overflow: hidden; color: var(--color-text-muted); font-size: .74rem; text-overflow: ellipsis; white-space: nowrap; }
+.externalArrow { margin-left: auto; color: var(--color-text-muted); }
+
+@media (max-width: 850px) {
+    .hero { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(16rem, .75fr); gap: 1.5rem; }
+    .intro h1 { font-size: clamp(3rem, 7vw, 4.5rem); }
+    .profileVisual { min-height: 25rem; }
+    .profileCard { min-height: 20rem; }
+    .focusGrid { gap: .75rem; }
+    .focusCard { padding: 1rem; }
+    .connect { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+@media (max-width: 620px) {
+    .page { width: min(100% - 1.25rem, 76rem); padding-block: 2rem 3rem; }
+    .hero { grid-template-columns: 1fr; }
+    .intro h1 { font-size: clamp(3rem, 12vw, 4.3rem); }
+    .profileVisual { min-height: 23rem; }
+    .profileCard { width: min(17rem, 72%); min-height: 19rem; }
+    .focus { padding-top: 2.5rem; }
+    .focusGrid { grid-template-columns: 1fr; }
+    .focusCard { min-height: auto; }
+    .focusIcon { margin-bottom: 1rem; }
+    .profileLinks { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primaryAction, .secondaryAction, .profileLink { transition: none; }
+}
