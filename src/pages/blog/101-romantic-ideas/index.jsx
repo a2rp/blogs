@@ -6,6 +6,17 @@ import "../archiveStyles.css";
 const IDEAS_PER_PAGE = 12;
 const PAGINATION_MARKER = "<!--ROMANTIC_IDEAS_PAGINATION-->";
 
+const getVisiblePages = (pageCount, currentPage) => {
+    if (pageCount <= 7) return Array.from({ length: pageCount }, (_, index) => index + 1);
+
+    if (currentPage <= 4) return [1, 2, 3, 4, 5, "ellipsis", pageCount];
+    if (currentPage >= pageCount - 3) {
+        return [1, "ellipsis", pageCount - 4, pageCount - 3, pageCount - 2, pageCount - 1, pageCount];
+    }
+
+    return [1, "ellipsis", currentPage - 1, currentPage, currentPage + 1, "ellipsis", pageCount];
+};
+
 const prepareArticle = (articleHtml) => {
     const document = new DOMParser().parseFromString(articleHtml, "text/html");
     const topicWrapper = document.querySelector(".topicWrapper");
@@ -42,6 +53,7 @@ const RomanticIdeas = ({ ideas }) => {
     const pageCount = Math.ceil(ideas.length / IDEAS_PER_PAGE);
     const firstIndex = (currentPage - 1) * IDEAS_PER_PAGE;
     const visibleIdeas = ideas.slice(firstIndex, firstIndex + IDEAS_PER_PAGE);
+    const visiblePages = getVisiblePages(pageCount, currentPage);
 
     return (
         <>
@@ -72,19 +84,20 @@ const RomanticIdeas = ({ ideas }) => {
                             Previous
                         </button>
                         <div className="paginationPages" aria-label="Choose a page">
-                            {Array.from({ length: pageCount }, (_, index) => index + 1).map((page) => (
-                                <button
-                                    className={page === currentPage ? "active" : ""}
-                                    type="button"
-                                    key={page}
-                                    aria-label={`Page ${page}`}
-                                    aria-current={page === currentPage ? "page" : undefined}
-                                    aria-pressed={page === currentPage}
-                                    onClick={() => setCurrentPage(page)}
-                                >
-                                    {page}
-                                </button>
-                            ))}
+                        {visiblePages.map((page, index) => page === "ellipsis" ? (
+                            <span className="paginationEllipsis" key={`ellipsis-${index}`} aria-hidden="true">…</span>
+                        ) : (
+                            <button
+                                className={page === currentPage ? "active" : ""}
+                                type="button"
+                                key={page}
+                                aria-label={`Go to page ${page}`}
+                                aria-current={page === currentPage ? "page" : undefined}
+                                onClick={() => setCurrentPage(page)}
+                            >
+                                {page}
+                            </button>
+                        ))}
                         </div>
                         <button
                             className="paginationNext"

@@ -90,6 +90,34 @@
 .page :global(.paginationControls) { gap: .35rem; }
 .page :global(.paginationControls button) { min-width: 2.5rem; min-height: 2.5rem; padding: .45rem .7rem; }
 .page :global(.paginationControls .paginationPrevious), .page :global(.paginationControls .paginationNext) { padding-inline: .8rem; }
+.page :global(.paginationPages) {
+    gap: .25rem;
+    padding: .3rem;
+    border: 1px solid var(--article-border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--article-card) 82%, transparent);
+}
+.page :global(.paginationPages button) {
+    min-width: 2.35rem;
+    min-height: 2.35rem;
+    padding: .3rem;
+    border-color: transparent;
+    border-radius: 999px;
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+}
+.page :global(.paginationPages button.active) {
+    border-color: color-mix(in srgb, var(--color-primary) 76%, var(--article-border));
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    box-shadow: 0 .25rem .75rem color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+.page :global(.paginationPages button:not(:disabled):not(.active):hover) {
+    transform: translateY(-1px);
+    border-color: var(--article-border);
+    background: color-mix(in srgb, var(--color-primary) 14%, var(--article-card));
+    color: var(--color-text);
+}
 .page :global(.paginationSizeLabel) { display: inline-flex; align-items: center; gap: .55rem; color: var(--article-muted); font-size: .85rem; font-weight: 650; }
 .page :global(.paginationSize) {
     min-height: 2.5rem;
@@ -502,6 +530,8 @@
     .page :global(.articlePagination) { align-items: flex-start; padding: .8rem; }
     .page :global(.paginationTools) { width: 100%; justify-content: space-between; }
     .page :global(.paginationControls) { justify-content: center; }
+    .page :global(.paginationPages) { gap: .15rem; padding: .22rem; }
+    .page :global(.paginationPages button) { min-width: 2.15rem; min-height: 2.15rem; }
     .page :global(.topicWrapper) { gap: 2.25rem; }
     .page :global(.topicWrapper > section:first-child) { min-height: 0; padding: 13rem 1rem 1rem; border-radius: 1rem; }
     .page :global(figure.blogHeroImage img) { object-position: center; }
