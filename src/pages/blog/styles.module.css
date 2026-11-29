@@ -297,6 +297,8 @@
 /* Lists, quotes, code and tables remain readable on either theme. */
 .page :global(ul), .page :global(ol) { margin-block: 1rem; padding-inline-start: 1.5rem; list-style: revert; }
 .page :global(li) { margin-block: .55rem; color: var(--article-muted); line-height: 1.7; }
+/* Plain archive lists use the browser marker; hide legacy decorative dots to avoid doubles. */
+.page :global(.topicWrapper ul:not([class]) li::before) { display: none; content: none; }
 .page :global(blockquote) { margin-block: 1.5rem; padding: 1rem 1.25rem; border-inline-start: 4px solid var(--color-primary); border-radius: 0 .75rem .75rem 0; background: var(--article-card-soft); color: var(--article-muted); }
 .page :global(pre) { max-width: 100%; overflow-x: auto; padding: 1rem; border: 1px solid var(--article-border); border-radius: .75rem; background: var(--article-card-soft); color: var(--color-text); }
 .page :global(code) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
