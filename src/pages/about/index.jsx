@@ -2,12 +2,19 @@
 import styles from "./styles.module.css";
 
 const profiles = [
-    { label: "Portfolio", detail: "ashishranjan.net", href: "https://ashishranjan.net/", mark: "AR" },
+    { label: "Portfolio", detail: "ashishranjan.net", href: "https://www.ashishranjan.net/", mark: "AR" },
     { label: "GitHub", detail: "github.com/a2rp", href: "https://github.com/a2rp", mark: "GH" },
-    { label: "LinkedIn", detail: "Connect professionally", href: "https://linkedin.com/in/aashishranjan", mark: "in" },
-    { label: "YouTube", detail: "Videos and walkthroughs", href: "https://youtube.com/@ashishranjan-ashz", mark: "YT" },
     { label: "CodePen", detail: "codepen.io/ash1198", href: "https://codepen.io/ash1198", mark: "CP" },
+    { label: "LinkedIn", detail: "linkedin.com/in/aashishranjan", href: "https://www.linkedin.com/in/aashishranjan", mark: "in" },
+    { label: "Facebook", detail: "facebook.com/theash.ashish", href: "https://www.facebook.com/theash.ashish/", mark: "f" },
+    { label: "YouTube", detail: "@ashishranjan-ashz", href: "https://www.youtube.com/@ashishranjan-ashz?sub_confirmation=1", mark: "YT" },
     { label: "Email", detail: "ash.ranjan09@gmail.com", href: "mailto:ash.ranjan09@gmail.com", mark: "@" },
+];
+
+const supportLinks = [
+    { label: "Support", detail: "Visit my support page", href: "https://a2rp-donation-page.netlify.app/", mark: "♡" },
+    { label: "Buy Me a Coffee", detail: "buymeacoffee.com/a2rp", href: "https://buymeacoffee.com/a2rp", mark: "☕" },
+    { label: "Patreon", detail: "patreon.com/a2rp", href: "https://www.patreon.com/a2rp", mark: "P" },
 ];
 
 const About = () => {
@@ -30,7 +37,7 @@ const About = () => {
                         <NavLink className={styles.primaryAction} to="/search">
                             Explore the articles <span aria-hidden="true">-&gt;</span>
                         </NavLink>
-                        <a className={styles.secondaryAction} href="https://ashishranjan.net/" target="_blank" rel="noreferrer">
+                        <a className={styles.secondaryAction} href="https://www.ashishranjan.net/" target="_blank" rel="noreferrer">
                             Visit my portfolio <span aria-hidden="true">-&gt;</span>
                         </a>
                     </div>
@@ -92,6 +99,26 @@ const About = () => {
                 <div className={styles.profileLinks}>
                     {profiles.map(({ label, detail, href, mark }) => (
                         <a className={styles.profileLink} href={href} key={label} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noreferrer"}>
+                            <span className={styles.profileMark} aria-hidden="true">{mark}</span>
+                            <span className={styles.profileLinkText}>
+                                <strong>{label}</strong>
+                                <span>{detail}</span>
+                            </span>
+                            <span className={styles.externalArrow} aria-hidden="true">OPEN</span>
+                        </a>
+                    ))}
+                </div>
+            </section>
+
+            <section className={styles.support} aria-labelledby="support-title">
+                <div className={styles.supportHeading}>
+                    <span className={styles.eyebrow}>Support my work</span>
+                    <h2 id="support-title">If you find these articles useful.</h2>
+                    <p>Your support helps me keep learning and sharing practical, free resources.</p>
+                </div>
+                <div className={styles.supportLinks}>
+                    {supportLinks.map(({ label, detail, href, mark }) => (
+                        <a className={styles.supportLink} href={href} key={label} target="_blank" rel="noreferrer">
                             <span className={styles.profileMark} aria-hidden="true">{mark}</span>
                             <span className={styles.profileLinkText}>
                                 <strong>{label}</strong>
