@@ -25,6 +25,7 @@ const Blog = () => {
     return (
         <>
             <BlogPage />
+            <BlogPagination slug={slug} placement="top" />
             <BlogShareEnhancer slug={slug} />
             <ArticleDates slug={slug} />
             <BlogPagination slug={slug} />

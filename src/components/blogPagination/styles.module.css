@@ -7,7 +7,7 @@
 }
 
 .top {
-    margin-block: 0 clamp(1rem, 2vw, 2rem);
+    margin-block: 0;
 }
 
 .control {

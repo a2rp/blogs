@@ -1,6 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
 import blogNavigation from "../../data/blogNavigation.js";
-import BlogPagination from "../blogPagination/index.jsx";
 import styles from "./styles.module.css";
 
 const getReadableSlug = (slug) => {
@@ -64,7 +63,6 @@ const Breadcrumbs = ({ items, homeLabel = "Home", ariaLabel = "Breadcrumb" }) =>
                     })}
                 </ol>
             </nav>
-            {articleSlug && <BlogPagination slug={articleSlug} placement="top" />}
         </>
     );
 };

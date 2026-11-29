@@ -1,3 +1,5 @@
+import { useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { NavLink } from "react-router-dom";
 import blogNavigation from "../../data/blogNavigation.js";
 import styles from "./styles.module.css";
@@ -53,11 +55,25 @@ const ArticleControl = ({ article, direction }) => {
 };
 
 const BlogPagination = ({ slug, placement = "bottom" }) => {
+    const [portalTarget] = useState(() =>
+        typeof document === "undefined" ? null : document.createElement("div"),
+    );
     const currentIndex = orderedArticles.findIndex((article) => article.slug === slug);
+
+    useLayoutEffect(() => {
+        if (placement !== "top" || !portalTarget) return undefined;
+
+        const hero = document.querySelector(".topicWrapper > section:first-child");
+        if (!hero) return undefined;
+
+        hero.after(portalTarget);
+
+        return () => portalTarget.remove();
+    }, [placement, portalTarget, slug]);
 
     if (currentIndex === -1) return null;
 
-    return (
+    const pagination = (
         <nav
             className={`${styles.pagination} ${placement === "top" ? styles.top : ""}`}
             aria-label={placement === "top" ? "Adjacent articles" : "Browse articles"}
@@ -66,6 +82,10 @@ const BlogPagination = ({ slug, placement = "bottom" }) => {
             <ArticleControl article={orderedArticles[currentIndex + 1]} direction="next" />
         </nav>
     );
+
+    return placement === "top"
+        ? portalTarget && createPortal(pagination, portalTarget)
+        : pagination;
 };
 
 export default BlogPagination;
