@@ -20,7 +20,7 @@ const prepareArticle = (html) => {
     const wrapper = document.querySelector(".topicWrapper");
     const wordGrid = wrapper?.querySelector(".wordGrid");
     const wordSection = wordGrid?.closest("section");
-    const searchInput = wrapper?.querySelector('.searchRow input[aria-label="Search by rank, word, or meaning"]');
+    const searchInput = wrapper?.querySelector(".searchRow input");
     const searchSection = searchInput?.closest("section");
 
     if (!wrapper || !wordGrid || !wordSection || !searchInput || !searchSection) return null;
@@ -29,7 +29,6 @@ const prepareArticle = (html) => {
         rank: Number(card.querySelector(".rankBadge")?.textContent.match(/\d+/)?.[0] ?? index + 1),
         word: card.querySelector(".wordContent h3")?.textContent.trim() ?? "",
         meaning: card.querySelector(".tooltipCard p")?.innerHTML.trim() ?? "",
-        meaningText: card.querySelector(".tooltipCard p")?.textContent.toLocaleLowerCase() ?? "",
     }));
 
     const wordsCopy = wordSection.cloneNode(true);
@@ -116,18 +115,13 @@ const ArchivedArticle = () => {
     }
 
     const searchTerm = query.trim().toLocaleLowerCase();
-    const searchTokens = searchTerm.split(/\s+/).filter(Boolean);
     const filteredWords = article.words.filter((word) => {
-        if (!searchTokens.length) return true;
+        if (!searchTerm) return true;
 
         const rankMatches = /^\d+$/.test(searchTerm) && String(word.rank).includes(searchTerm);
         const wordMatches = word.word.toLocaleLowerCase().startsWith(searchTerm);
-        const meaningTokens = word.meaningText.match(/[\p{L}\p{N}']+/gu) ?? [];
-        const meaningMatches = searchTokens.every((token) => meaningTokens.some((meaningToken) => (
-            token.length < 3 ? meaningToken === token : meaningToken.startsWith(token)
-        )));
 
-        return rankMatches || wordMatches || meaningMatches;
+        return rankMatches || wordMatches;
     });
     const pageCount = Math.max(1, Math.ceil(filteredWords.length / pageSize));
     const currentPage = Math.min(requestedPage, pageCount);
@@ -147,8 +141,8 @@ const ArchivedArticle = () => {
                                         <svg className="searchIcon" width="1em" height="1em" stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                                         <input
                                             type="search"
-                                            placeholder="Search by rank, word, or meaning..."
-                                            aria-label="Search by rank, word, or meaning"
+                                            placeholder="Search by rank or word..."
+                                            aria-label="Search by rank or word"
                                             value={query}
                                             onChange={(event) => updateUrl({ q: event.target.value, page: null }, { replace: true })}
                                         />
