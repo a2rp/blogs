@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { useParams } from "react-router-dom";
+import ArticleDates from "../../components/articleDates/index.jsx";
 import BlogPagination from "../../components/blogPagination/index.jsx";
 import NotFound from "../notFound/index.jsx";
 
@@ -23,6 +24,7 @@ const Blog = () => {
     return (
         <>
             <BlogPage />
+            <ArticleDates slug={slug} />
             <BlogPagination slug={slug} />
         </>
     );

@@ -1,0 +1,52 @@
+.dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-block: 1rem 1.35rem;
+}
+
+.dateItem {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem .8rem;
+    border: 1px solid rgb(203 213 225 / 20%);
+    border-radius: .75rem;
+    background: rgb(15 23 42 / 48%);
+    color: #dbeafe;
+    backdrop-filter: blur(10px);
+}
+
+.dateItem > span {
+    display: grid;
+    gap: .1rem;
+}
+
+.dateItem strong {
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .07em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.dateItem time {
+    font-size: .8rem;
+    line-height: 1.35;
+}
+
+@media (max-width: 520px) {
+    .dates {
+        gap: .45rem;
+    }
+
+    .dateItem {
+        gap: .45rem;
+        padding: .5rem .6rem;
+    }
+
+    .dateItem time {
+        font-size: .72rem;
+    }
+}
