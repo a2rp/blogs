@@ -1,0 +1,1 @@
+import{qt as e,wt as t}from"./index-CklfoFAv.js";import{t as n}from"./styles.module-C6E0fR9U.js";var r=`/blogs/assets/stack-heap-BCEm-484.webp`,i=e(),a=()=>{let e=t.contentHtml.replaceAll(`{{BASE_URL}}`,`/blogs/`).replace(`/blogs/`+t.heroImage,r);return(0,i.jsx)(`article`,{className:n.page,"aria-label":t.title,dangerouslySetInnerHTML:{__html:e}})};export{a as default};

@@ -1,0 +1,1 @@
+var e={page:`_page_1wgna_1`};export{e as t};

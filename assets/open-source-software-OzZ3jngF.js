@@ -1,1 +1,0 @@
-import{Jt as e,Pt as t}from"./index-PskhFmKG.js";import{t as n}from"./styles.module-CQY8AbYT.js";var r=`/blogs/assets/open-source-BrCppq5H.webp`,i=e(),a=()=>{let e=t.contentHtml.replaceAll(`{{BASE_URL}}`,`/blogs/`).replace(`/blogs/`+t.heroImage,r);return(0,i.jsx)(`article`,{className:n.page,"aria-label":t.title,dangerouslySetInnerHTML:{__html:e}})};export{a as default};
