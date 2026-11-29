@@ -4271,7 +4271,7 @@ data-styled.g314[id="sc-cKhgDW"]{content:"boqZVd,"}/*!sc*/
                 var(--color-surface) 94%,
                 transparent
             );z-index:3;}/*!sc*/
-.bTNIqc .rankBadge{min-width:58px;height:38px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--color-text);color:var(--color-text-inverse);font-size:13px;font-weight:900;line-height:1;flex-shrink:0;}/*!sc*/
+.bTNIqc .rankBadge{min-width:58px;height:38px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--color-primary);color:var(--color-primary-contrast);-webkit-text-fill-color:var(--color-primary-contrast);font-size:13px;font-weight:900;line-height:1;flex-shrink:0;}/*!sc*/
 .bTNIqc .wordContent{min-width:0;}/*!sc*/
 .bTNIqc h3{font-size:18px;line-height:1.2;word-break:break-word;margin-bottom:4px;}/*!sc*/
 .bTNIqc .wordHint{color:var(--color-text-muted);font-size:12px;line-height:1.5;}/*!sc*/
