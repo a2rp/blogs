@@ -1,11 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import post from "../../../data/posts/quick-reference-linux-commands.js";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
 const ArchivedArticle = () => {
     const articleRef = useRef(null);
+    const [query, setQuery] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("All");
     const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
+    const articleMarkup = useMemo(() => ({ __html: articleHtml }), [articleHtml]);
 
     useEffect(() => {
         const article = articleRef.current;
@@ -16,7 +19,6 @@ const ArchivedArticle = () => {
 
         if (!article || !chipRow || !searchInput || !cards.length || !chips.length) return undefined;
 
-        let selectedCategory = "All";
         const resultCount = document.createElement("p");
         resultCount.className = "altCodeResultCount";
         resultCount.setAttribute("role", "status");
@@ -29,13 +31,13 @@ const ArchivedArticle = () => {
         const matchingCount = matchingCountCard?.querySelector("strong");
 
         const updateResults = () => {
-            const query = searchInput.value.trim().toLocaleLowerCase();
+            const searchTerm = query.trim().toLocaleLowerCase();
             let visibleCount = 0;
 
             cards.forEach((card) => {
                 const category = card.querySelector(".categoryTag")?.textContent.trim() ?? "";
                 const matchesCategory = selectedCategory === "All" || category === selectedCategory;
-                const matchesQuery = !query || card.textContent.toLocaleLowerCase().includes(query);
+                const matchesQuery = !searchTerm || card.textContent.toLocaleLowerCase().includes(searchTerm);
                 const isVisible = matchesCategory && matchesQuery;
 
                 card.hidden = !isVisible;
@@ -50,32 +52,40 @@ const ArchivedArticle = () => {
             if (matchingCount) matchingCount.textContent = String(visibleCount);
         };
 
-        const handleChipClick = (event) => {
-            const clickedChip = event.target.closest(".chip");
-            if (!clickedChip || !chipRow.contains(clickedChip)) return;
-
-            selectedCategory = clickedChip.textContent.trim();
-            chips.forEach((chip) => {
-                const isActive = chip === clickedChip;
-                chip.classList.toggle("active", isActive);
-                chip.setAttribute("aria-pressed", String(isActive));
-            });
-            updateResults();
-        };
-
-        chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.textContent.trim() === selectedCategory)));
-        chipRow.addEventListener("click", handleChipClick);
-        searchInput.addEventListener("input", updateResults);
+        chips.forEach((chip) => {
+            const isActive = chip.textContent.trim() === selectedCategory;
+            chip.classList.toggle("active", isActive);
+            chip.setAttribute("aria-pressed", String(isActive));
+        });
         updateResults();
 
         return () => {
-            chipRow.removeEventListener("click", handleChipClick);
-            searchInput.removeEventListener("input", updateResults);
             resultCount.remove();
         };
-    }, []);
+    }, [query, selectedCategory]);
 
-    return <article ref={articleRef} className={styles.page} aria-label={post.title} dangerouslySetInnerHTML={{ __html: articleHtml }} />;
+    const handleInput = (event) => {
+        if (event.target.matches('.searchRow input[aria-label="Search Linux commands"]')) {
+            setQuery(event.target.value);
+        }
+    };
+
+    const handleClick = (event) => {
+        const chip = event.target.closest(".chip");
+        const chipRow = articleRef.current?.querySelector(".chipRow");
+        if (chip && chipRow?.contains(chip)) setSelectedCategory(chip.textContent.trim());
+    };
+
+    return (
+        <article
+            ref={articleRef}
+            className={styles.page}
+            aria-label={post.title}
+            onInput={handleInput}
+            onClick={handleClick}
+            dangerouslySetInnerHTML={articleMarkup}
+        />
+    );
 };
 
 export default ArchivedArticle;
