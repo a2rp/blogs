@@ -230,6 +230,56 @@
 .page :global(img) { display: block; max-width: 100%; height: auto; }
 .page :global(hr) { margin-block: 2rem; border: 0; border-top: 1px solid var(--article-border); }
 
+/* Archived HTML includes a loader that relied on its original React image events. */
+.page :global(.djjubS img) { opacity: 1; }
+.page :global(.djjubS .imageLoader), .page :global(.djjubS .imageError) { display: none; }
+
+/* Keep the Alt-code search, category chips, and copy actions readable in either theme. */
+.page :global(.searchRow .resetBtn),
+.page :global(.chipRow .chip),
+.page :global(section .copyBtn) {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.page :global(.searchRow .resetBtn), .page :global(section .copyBtn) {
+    background: var(--color-surface-muted);
+}
+.page :global(.chipRow .chip) {
+    min-height: 2.25rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+}
+.page :global(.chipRow .chip.active) {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+}
+.page :global(.searchRow .resetBtn:hover),
+.page :global(section .copyBtn:hover),
+.page :global(.chipRow .chip:hover:not(.active)) {
+    border-color: var(--color-primary-hover);
+    background: var(--color-primary-hover);
+    color: var(--color-primary-hover-contrast);
+    transform: translateY(-1px);
+}
+.page :global(.searchRow .resetBtn:focus-visible),
+.page :global(.chipRow .chip:focus-visible),
+.page :global(section .copyBtn:focus-visible) {
+    outline: 3px solid var(--color-primary-hover);
+    outline-offset: 3px;
+}
+.page :global(.altCodeResultCount) {
+    margin: .8rem 0 0;
+    color: var(--color-text-muted);
+    font-size: .875rem;
+}
+
 @media (max-width: 900px) {
     .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
     .page :global(.mythGrid), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.flowGrid),

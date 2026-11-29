@@ -10,6 +10,8 @@
     --color-border: #e2e8f0;
     --color-primary: #2563eb;
     --color-primary-contrast: #fff;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-hover-contrast: #fff;
     --color-shadow: rgb(15 23 42 / 10%);
 }
 
@@ -23,5 +25,7 @@
     --color-border: #263244;
     --color-primary: #93c5fd;
     --color-primary-contrast: #0b1220;
+    --color-primary-hover: #bfdbfe;
+    --color-primary-hover-contrast: #0b1220;
     --color-shadow: rgb(15 23 42 / 24%);
 }
