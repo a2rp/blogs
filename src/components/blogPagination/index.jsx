@@ -52,13 +52,16 @@ const ArticleControl = ({ article, direction }) => {
     );
 };
 
-const BlogPagination = ({ slug }) => {
+const BlogPagination = ({ slug, placement = "bottom" }) => {
     const currentIndex = orderedArticles.findIndex((article) => article.slug === slug);
 
     if (currentIndex === -1) return null;
 
     return (
-        <nav className={styles.pagination} aria-label="Browse articles">
+        <nav
+            className={`${styles.pagination} ${placement === "top" ? styles.top : ""}`}
+            aria-label={placement === "top" ? "Adjacent articles" : "Browse articles"}
+        >
             <ArticleControl article={orderedArticles[currentIndex - 1]} direction="previous" />
             <ArticleControl article={orderedArticles[currentIndex + 1]} direction="next" />
         </nav>

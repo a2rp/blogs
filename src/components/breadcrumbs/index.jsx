@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom";
 import blogNavigation from "../../data/blogNavigation.js";
+import BlogPagination from "../blogPagination/index.jsx";
 import styles from "./styles.module.css";
 
 const getReadableSlug = (slug) => {
@@ -38,30 +39,33 @@ const Breadcrumbs = ({ items, homeLabel = "Home", ariaLabel = "Breadcrumb" }) =>
     if (normalizedPath === "/" || !crumbs.length) return null;
 
     return (
-        <nav className={styles.breadcrumbs} aria-label={ariaLabel}>
-            <ol className={styles.list}>
-                {crumbs.map(({ label, to }, index) => {
-                    const isCurrentPage = index === crumbs.length - 1;
+        <>
+            <nav className={styles.breadcrumbs} aria-label={ariaLabel}>
+                <ol className={styles.list}>
+                    {crumbs.map(({ label, to }, index) => {
+                        const isCurrentPage = index === crumbs.length - 1;
 
-                    return (
-                        <li className={styles.item} key={`${label}-${index}`}>
-                            {isCurrentPage || !to ? (
-                                <span className={styles.current} aria-current="page">
-                                    {label}
-                                </span>
-                            ) : (
-                                <NavLink className={styles.link} to={to} end>
-                                    {label}
-                                </NavLink>
-                            )}
-                            {!isCurrentPage && (
-                                <span className={styles.separator} aria-hidden="true">/</span>
-                            )}
-                        </li>
-                    );
-                })}
-            </ol>
-        </nav>
+                        return (
+                            <li className={styles.item} key={`${label}-${index}`}>
+                                {isCurrentPage || !to ? (
+                                    <span className={styles.current} aria-current="page">
+                                        {label}
+                                    </span>
+                                ) : (
+                                    <NavLink className={styles.link} to={to} end>
+                                        {label}
+                                    </NavLink>
+                                )}
+                                {!isCurrentPage && (
+                                    <span className={styles.separator} aria-hidden="true">/</span>
+                                )}
+                            </li>
+                        );
+                    })}
+                </ol>
+            </nav>
+            {articleSlug && <BlogPagination slug={articleSlug} placement="top" />}
+        </>
     );
 };
 
