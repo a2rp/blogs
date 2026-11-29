@@ -147,6 +147,38 @@
     background: var(--article-card);
     box-shadow: 0 1.5rem 4rem var(--color-shadow);
 }
+.page :global(.topicWrapper > section:first-child:has(> .shareRow)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: end;
+    justify-items: stretch;
+    gap: clamp(.8rem, 1.6vw, 1.2rem);
+}
+.page :global(.topicWrapper > section:first-child:has(> .shareRow) > :is(.badge, h1, .lead, .shareRow, .heroGrid)) {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 70rem);
+    margin-inline: auto;
+}
+.page :global(.topicWrapper > section:first-child:has(> .shareRow) > .badge) {
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+}
+.page :global(.topicWrapper > section:first-child:has(> .shareRow) > .lead) { max-width: 68ch; }
+.page :global(.topicWrapper > section:first-child:has(> .shareRow) > .heroGrid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+    margin-block: .35rem 0;
+}
+.page :global(.topicWrapper > section:first-child:has(> .shareRow) .heroCard) {
+    border-color: rgb(148 163 184 / 24%);
+    background: linear-gradient(145deg, rgb(15 23 42 / 88%), rgb(15 23 42 / 72%));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%), 0 .8rem 1.8rem rgb(0 0 0 / 22%);
+    backdrop-filter: blur(12px);
+}
+.page :global(.topicWrapper > section:first-child:has(> .shareRow) .heroCard p) { color: #cbd5e1; }
 .page :global(.topicWrapper > section:first-child)::before {
     position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgb(7 13 25 / 4%) 4%, rgb(7 13 25 / 48%) 43%, rgb(7 13 25 / 96%) 100%); content: ""; pointer-events: none;
 }
@@ -171,16 +203,16 @@
 .page :global(.lead) { max-width: 66ch; margin: 0; color: #e2e8f0; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.8; }
 
 /* Share controls and the small summary cards beneath the introduction. */
-.page :global(.shareWrap) { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: 1.5rem 1.25rem; }
-.page :global(.shareWrap > div), .page :global(.shareWrap > div > div) { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-.page :global(.shareWrap button) {
+.page :global(.shareWrap), .page :global(.shareRow) { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-block: 1.5rem 1.25rem; }
+.page :global(.shareWrap > div), .page :global(.shareWrap > div > div), .page :global(.shareRow > div), .page :global(.shareRow > div > div) { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.page :global(.shareWrap button), .page :global(.shareRow button) {
     display: inline-flex; min-height: 2.65rem; align-items: center; justify-content: center; gap: .55rem; padding: .55rem .85rem;
     border: 1px solid rgb(255 255 255 / 24%); border-radius: .7rem; background: rgb(15 23 42 / 62%); color: #f8fafc;
     font: inherit; font-size: .9rem; font-weight: 650; cursor: pointer; transition: background .18s ease, transform .18s ease;
 }
-.page :global(.shareWrap button:hover) { transform: translateY(-1px); background: rgb(51 65 85 / 88%); }
-.page :global(.shareWrap button svg), .page :global(.shareWrap > div > svg) { display: block; width: 1rem; height: 1rem; flex: none; }
-.page :global(.shareWrap .sc-fujAuS) { color: #86efac; font-size: .85rem; }
+.page :global(.shareWrap button:hover), .page :global(.shareRow button:hover) { transform: translateY(-1px); background: rgb(51 65 85 / 88%); }
+.page :global(.shareWrap button svg), .page :global(.shareWrap > div > svg), .page :global(.shareRow button svg), .page :global(.shareRow > div > svg) { display: block; width: 1rem; height: 1rem; flex: none; }
+.page :global(.shareWrap .sc-fujAuS), .page :global(.shareRow .sc-fujAuS) { color: #86efac; font-size: .85rem; }
 .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
 .page :global(.mythGrid), .page :global(.faqList), .page :global(.termsGrid), .page :global(.examplesGrid),
 .page :global(.flowGrid), .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid), .page :global(.detailGrid),
@@ -650,6 +682,21 @@
     gap: 1rem;
     margin-block: 1.35rem;
 }
+.page :global(:where(.topicWrapper .grid, .topicWrapper .twoCol, .topicWrapper .faq)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 1.35rem;
+}
+.page :global(:where(.topicWrapper .box, .topicWrapper .faqItem)) {
+    min-width: 0;
+    padding: 1.2rem;
+    border: 1px solid var(--article-border);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 4%, var(--article-card)), var(--article-card) 58%);
+    box-shadow: 0 .55rem 1.5rem var(--color-shadow);
+}
+.page :global(:where(.topicWrapper .box > :last-child, .topicWrapper .faqItem > :last-child)) { margin-bottom: 0; }
 .page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]))) {
     min-width: 0;
     padding: 1.2rem;
@@ -746,6 +793,7 @@
 }
 
 @media (max-width: 900px) {
+    .page :global(.topicWrapper > section:first-child:has(> .shareRow) > .heroGrid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
     .page :global(.mythGrid), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.exampleGrid), .page :global(.signsGrid), .page :global(.flowGrid),
     .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.stepsGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid), .page :global(.detailGrid),
@@ -762,6 +810,9 @@
     .page :global(.paginationPages button) { min-width: 2.15rem; min-height: 2.15rem; }
     .page :global(.topicWrapper) { gap: 2.25rem; }
     .page :global(.topicWrapper > section:first-child) { min-height: 0; padding: 13rem 1rem 1rem; border-radius: 1rem; }
+    .page :global(.topicWrapper > section:first-child:has(> .shareRow)) { gap: .8rem; padding-top: 11rem; }
+    .page :global(.topicWrapper > section:first-child:has(> .shareRow) > .heroGrid) { grid-template-columns: 1fr; gap: .65rem; }
+    .page :global(.topicWrapper :is(.grid, .twoCol, .faq)) { grid-template-columns: 1fr; }
     .page :global(figure.blogHeroImage img) { object-position: center; }
     .page :global(.heroInner > h1) { font-size: clamp(2rem, 10vw, 3rem); }
     .page :global(.lead) { font-size: 1rem; }
