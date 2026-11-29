@@ -1,12 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import post from "../../../data/posts/quick-reference-linux-commands.js";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
+const categories = ["All", "System", "Scheduling", "Power", "Processes", "Mail", "Users", "Privileges", "Monitoring"];
+
 const ArchivedArticle = () => {
     const articleRef = useRef(null);
     const [query, setQuery] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState("All");
+    const [searchParams, setSearchParams] = useSearchParams();
+    const categoryParam = searchParams.get("category");
+    const selectedCategory = categories.find((category) => category.toLowerCase() === categoryParam?.toLowerCase()) ?? "All";
     const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
     const articleMarkup = useMemo(() => ({ __html: articleHtml }), [articleHtml]);
 
@@ -73,7 +78,17 @@ const ArchivedArticle = () => {
     const handleClick = (event) => {
         const chip = event.target.closest(".chip");
         const chipRow = articleRef.current?.querySelector(".chipRow");
-        if (chip && chipRow?.contains(chip)) setSelectedCategory(chip.textContent.trim());
+        if (!chip || !chipRow?.contains(chip)) return;
+
+        const category = categories.find((item) => item.toLowerCase() === chip.textContent.trim().toLowerCase());
+        if (!category) return;
+
+        setSearchParams((currentParams) => {
+            const nextParams = new URLSearchParams(currentParams);
+            if (category === "All") nextParams.delete("category");
+            else nextParams.set("category", category.toLowerCase());
+            return nextParams;
+        });
     };
 
     return (
