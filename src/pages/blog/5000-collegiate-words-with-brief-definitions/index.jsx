@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import post from "../../../data/posts/5000-collegiate-words-with-brief-definitions.js";
 import GlossaryBrowser from "../../../components/glossaryBrowser/index.jsx";
+import collegiateWords from "./words.js";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
@@ -13,13 +14,13 @@ const prepareGlossaryArticle = (articleHtml) => {
 
     if (!controlsSection || !glossarySection) return null;
 
-    const words = [...glossarySection.querySelectorAll(".wordCard")]
-        .map((card) => ({
-            word: card.querySelector(".wordTop h4")?.textContent.trim() ?? "",
-            partOfSpeech: card.querySelector(".partTag")?.textContent.trim() ?? "",
-            definition: card.querySelector("p")?.textContent.trim() ?? "",
-        }))
-        .filter((entry) => entry.word && entry.definition);
+    const entriesCountCard = [...document.querySelectorAll(".statsRow .statCard")].find((card) =>
+        card.textContent.includes("Entries currently added here"),
+    );
+    if (entriesCountCard) {
+        entriesCountCard.querySelector("strong").textContent = collegiateWords.length.toLocaleString();
+        entriesCountCard.querySelector("span:not(.statIcon)").textContent = "Entries in this glossary";
+    }
 
     const matchingCountCard = [...document.querySelectorAll(".statsRow .statCard")].find((card) =>
         card.textContent.includes("Entries matching current filters"),
@@ -36,7 +37,7 @@ const prepareGlossaryArticle = (articleHtml) => {
 
     return {
         html: document.body.innerHTML,
-        words,
+        words: collegiateWords,
     };
 };
 
