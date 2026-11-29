@@ -5,8 +5,8 @@ import styles from "./styles.module.css";
 
 const headerLinks = [
     { label: "Home", to: "/" },
-    { label: "About", to: "/about" },
     { label: "Search", to: "/search" },
+    { label: "About", to: "/about" },
 ];
 
 const getInitialTheme = () => {
