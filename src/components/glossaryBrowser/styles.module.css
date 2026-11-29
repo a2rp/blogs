@@ -1,0 +1,252 @@
+.panel {
+    min-width: 0;
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 5%, var(--color-surface)), var(--color-surface));
+    box-shadow: 0 1rem 2.5rem var(--color-shadow);
+}
+
+.searchRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .75rem;
+    margin-top: 1rem;
+}
+
+.searchBox {
+    display: flex;
+    min-width: 0;
+    min-height: 3rem;
+    align-items: center;
+    gap: .7rem;
+    padding-inline: .85rem;
+    border: 1px solid var(--color-border);
+    border-radius: .7rem;
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    transition: border-color .18s ease, box-shadow .18s ease;
+
+    &:focus-within {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+    }
+
+    svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: var(--color-text);
+        font: inherit;
+        font-size: .95rem;
+
+        &::placeholder {
+            color: var(--color-text-muted);
+            opacity: .8;
+        }
+    }
+}
+
+.panel .resetButton,
+.panel .pagination button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: .55rem .9rem;
+    border: 1px solid var(--color-border);
+    border-radius: .7rem;
+    background: var(--color-surface-muted);
+    color: var(--color-text);
+    font: inherit;
+    font-size: .86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-1px);
+        border-color: var(--color-primary);
+        background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: .48;
+    }
+}
+
+.alphabetRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-top: 1rem;
+}
+
+.panel .letterButton,
+.panel .pageNumbers button {
+    display: inline-grid;
+    min-width: 2.35rem;
+    min-height: 2.35rem;
+    place-items: center;
+    padding: .3rem .6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: .78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, background-color .18s ease, color .18s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: .35;
+    }
+}
+
+.panel .letterButton.active,
+.panel .pageNumbers button.active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+}
+
+.resultsHeading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.resultsHeading > div {
+    margin: 0;
+}
+
+.pageSizeLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--color-text-muted);
+    font-size: .85rem;
+    font-weight: 650;
+
+    select {
+        min-height: 2.5rem;
+        padding: .35rem 2rem .35rem .7rem;
+        border: 1px solid var(--color-border);
+        border-radius: .65rem;
+        background: var(--color-background);
+        color: var(--color-text);
+        font: inherit;
+        cursor: pointer;
+    }
+}
+
+.resultSummary {
+    margin-block: .5rem 1.15rem;
+    color: var(--color-text-muted);
+    font-size: .88rem;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.pageNumbers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem;
+}
+
+.ellipsis {
+    display: inline-grid;
+    min-width: 1.5rem;
+    place-items: center;
+    color: var(--color-text-muted);
+}
+
+.archiveNote {
+    margin: -.75rem 0 0;
+    color: var(--color-text-muted);
+    font-size: .85rem;
+    text-align: center;
+}
+
+.visuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 640px) {
+    .searchRow {
+        grid-template-columns: 1fr;
+    }
+
+    .resetButton {
+        width: 100%;
+    }
+
+    .resultsHeading {
+        align-items: flex-start;
+    }
+
+    .pageSizeLabel {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .pagination {
+        gap: .35rem;
+    }
+
+    .pagination button {
+        min-height: 2.4rem;
+        padding-inline: .65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .searchBox,
+    .resetButton,
+    .pagination button,
+    .letterButton,
+    .pageNumbers button {
+        transition: none;
+    }
+}
