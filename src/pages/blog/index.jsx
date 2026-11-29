@@ -2,6 +2,7 @@ import { lazy } from "react";
 import { useParams } from "react-router-dom";
 import ArticleDates from "../../components/articleDates/index.jsx";
 import BlogPagination from "../../components/blogPagination/index.jsx";
+import BlogShareEnhancer from "../../components/blogShareEnhancer/index.jsx";
 import NotFound from "../notFound/index.jsx";
 
 // Vite turns each blog folder into a lazy importer keyed by its folder name.
@@ -24,6 +25,7 @@ const Blog = () => {
     return (
         <>
             <BlogPage />
+            <BlogShareEnhancer slug={slug} />
             <ArticleDates slug={slug} />
             <BlogPagination slug={slug} />
         </>

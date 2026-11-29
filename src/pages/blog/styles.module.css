@@ -213,6 +213,8 @@
 .page :global(.shareWrap button:hover), .page :global(.shareRow button:hover) { transform: translateY(-1px); background: rgb(51 65 85 / 88%); }
 .page :global(.shareWrap button svg), .page :global(.shareWrap > div > svg), .page :global(.shareRow button svg), .page :global(.shareRow > div > svg) { display: block; width: 1rem; height: 1rem; flex: none; }
 .page :global(.shareWrap .sc-fujAuS), .page :global(.shareRow .sc-fujAuS) { color: #86efac; font-size: .85rem; }
+.page :global(.blogShareActions [data-share-status]) { align-items: center; min-height: 2rem; padding-inline: .25rem; }
+.page :global(.blogShareActions [data-share-status][hidden]) { display: none; }
 .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
 .page :global(.mythGrid), .page :global(.faqList), .page :global(.termsGrid), .page :global(.examplesGrid),
 .page :global(.flowGrid), .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid), .page :global(.detailGrid),
