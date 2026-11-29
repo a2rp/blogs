@@ -1,0 +1,1 @@
+import{B as e,Jt as t}from"./index-Qp5VpNgL.js";import{t as n}from"./styles.module-CGSOpeqI.js";/* empty css                      */var r=t(),i=()=>{let t=e.contentHtml.replaceAll(`{{BASE_URL}}`,`/blogs/`);return(0,r.jsx)(`article`,{className:n.page,"aria-label":e.title,dangerouslySetInnerHTML:{__html:t}})};export{i as default};
