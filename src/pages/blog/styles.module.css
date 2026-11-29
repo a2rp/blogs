@@ -258,6 +258,8 @@
 .page :global(.bulletList) { display: grid; gap: .5rem; margin: 1.2rem 0; padding: 0; list-style: none; }
 .page :global(.bulletList li) { position: relative; margin: 0; padding: .7rem .85rem .7rem 2.4rem; border-radius: .7rem; background: var(--article-card-soft); color: var(--article-muted); line-height: 1.6; }
 .page :global(.bulletList li)::before { position: absolute; left: .95rem; color: var(--color-primary); content: "✓"; font-weight: 800; }
+.page :global(.topicWrapper ul.bulletList > li::before) { position: absolute; left: .95rem; display: grid; color: var(--color-primary); content: "✓"; font-weight: 800; }
+.page :global(.topicWrapper ul.exampleList > li::before) { display: none; content: none; }
 .page :global(.sectionHead + .featureGrid), .page :global(.sectionHead + .analogyGrid) { margin-top: 1.3rem; }
 .page :global(.faqList) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .page :global(.faqCard h3), .page :global(.mythCard h3), .page :global(.termCard h3), .page :global(.exampleCard h3),
@@ -333,6 +335,26 @@
 /* Lists, quotes, code and tables remain readable on either theme. */
 .page :global(ul), .page :global(ol) { margin-block: 1rem; padding-inline-start: 1.5rem; list-style: revert; }
 .page :global(li) { margin-block: .55rem; color: var(--article-muted); line-height: 1.7; }
+/* Replace old article-specific pseudo-bullets with one shared marker on classed ULs. */
+.page :global(.topicWrapper ul[class]:not(.bulletList):not(.exampleList)) {
+    padding-inline-start: 0;
+    list-style: none;
+}
+.page :global(.topicWrapper ul[class]:not(.bulletList):not(.exampleList) > li) {
+    position: relative;
+    padding-inline-start: 1.3rem;
+}
+.page :global(.topicWrapper ul[class]:not(.bulletList):not(.exampleList) > li::before) {
+    position: absolute;
+    top: .78em;
+    left: .2rem;
+    display: block;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    content: "";
+}
 /* Give plain article lists a consistent card-like treatment and one clear marker. */
 .page :global(.topicWrapper ul:not([class])),
 .page :global(.topicWrapper ol:not([class])) {
