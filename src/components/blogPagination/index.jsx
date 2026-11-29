@@ -29,13 +29,25 @@ const ArticleControl = ({ article, direction }) => {
             to={`/blog/${article.slug}`}
             aria-label={`${label}: ${article.title}`}
         >
-            <span className={styles.direction}>
-                {isPrevious ? "← Previous article" : "Next article →"}
-            </span>
-            <span className={styles.title}>{article.title}</span>
-            {article.publishedDate && article.publishedDate !== "Date not recorded" && (
-                <span className={styles.date}>{article.publishedDate}</span>
+            {article.heroImage && (
+                <img
+                    className={styles.thumbnail}
+                    src={`${import.meta.env.BASE_URL}${article.heroImage}`}
+                    alt={article.heroImageAlt || ""}
+                    loading="lazy"
+                    decoding="async"
+                    onError={(event) => event.currentTarget.remove()}
+                />
             )}
+            <span className={styles.content}>
+                <span className={styles.direction}>
+                    {isPrevious ? "← Previous article" : "Next article →"}
+                </span>
+                <span className={styles.title}>{article.title}</span>
+                {article.publishedDate && article.publishedDate !== "Date not recorded" && (
+                    <span className={styles.date}>{article.publishedDate}</span>
+                )}
+            </span>
         </NavLink>
     );
 };

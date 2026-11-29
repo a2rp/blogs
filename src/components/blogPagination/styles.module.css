@@ -11,9 +11,8 @@
     display: flex;
     min-width: 0;
     min-height: 8rem;
-    flex-direction: column;
-    justify-content: center;
-    gap: .55rem;
+    align-items: center;
+    gap: 1rem;
     padding: 1.25rem 1.4rem;
     overflow: hidden;
     border: 1px solid var(--color-border);
@@ -22,6 +21,26 @@
     color: var(--color-text);
     text-decoration: none;
     transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.thumbnail {
+    display: block;
+    width: 6.25rem;
+    height: 5.5rem;
+    flex: 0 0 6.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    border-radius: .7rem;
+    background: var(--color-background);
+    object-fit: cover;
+}
+
+.content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: .55rem;
 }
 
 .control::before {
@@ -34,8 +53,8 @@
 }
 
 .next {
-    align-items: flex-end;
     text-align: right;
+    flex-direction: row-reverse;
 }
 
 .next::before {
@@ -95,9 +114,20 @@
 
     .control {
         min-height: 7rem;
-        gap: .4rem;
-        padding: 1rem .85rem;
+        gap: .65rem;
+        padding: .8rem;
         border-radius: .8rem;
+    }
+
+    .thumbnail {
+        width: 4rem;
+        height: 4rem;
+        flex-basis: 4rem;
+        border-radius: .55rem;
+    }
+
+    .content {
+        gap: .4rem;
     }
 
     .direction {
