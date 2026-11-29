@@ -50,6 +50,11 @@
     background: var(--color-primary);
     color: var(--color-primary-contrast);
 }
+.page :global(.topicWrapper .keyChip) {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    -webkit-text-fill-color: var(--color-primary-contrast);
+}
 .page :global(button:disabled), .page :global(button.disabledLike) {
     border-color: var(--color-border);
     background: var(--color-surface);
