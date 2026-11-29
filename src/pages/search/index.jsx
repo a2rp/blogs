@@ -147,7 +147,7 @@ const Search = () => {
                                 <div className={styles.cardContent}>
                                     <div className={styles.cardMeta}>
                                         <span className={styles.topicTag}>{getTopic(post)}</span>
-                                        <time dateTime={post.publishedAt}>{post.publishedDate}</time>
+                                        <time dateTime={post.publishedAt || undefined}>{post.publishedDate}</time>
                                     </div>
                                     <h3><NavLink to={`/blog/${post.slug}`}>{post.title}</NavLink></h3>
                                     <p>{post.excerpt}</p>

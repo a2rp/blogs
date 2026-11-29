@@ -10,10 +10,11 @@ const getTopic = (post) => {
     return match?.[1]?.replace(/<[^>]+>/g, "").trim() || "Technology";
 };
 
-const formatDate = (date) =>
-    new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(
+const formatDate = (date) => date
+    ? new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(
         new Date(`${date}T00:00:00`),
-    );
+    )
+    : "Date not recorded";
 
 const getReadingTime = (post) => {
     const text = post.contentHtml.replace(/<[^>]+>/g, " ");
@@ -34,7 +35,7 @@ const ArticleCard = ({ post }) => (
         <div className={styles.cardContent}>
             <div className={styles.cardMeta}>
                 <span className={styles.topic}>{getTopic(post)}</span>
-                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                <time dateTime={post.publishedAt || undefined}>{formatDate(post.publishedAt)}</time>
             </div>
             <h3><NavLink to={`/blog/${post.slug}`}>{post.title}</NavLink></h3>
             <p>{post.excerpt}</p>
