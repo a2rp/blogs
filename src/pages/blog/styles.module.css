@@ -297,6 +297,10 @@
 .page :global(.termBody h3) { margin-top: .15rem; }
 .page :global(.flowTop) { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .85rem; }
 .page :global(.flowIndex) { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: var(--color-primary); color: var(--color-primary-contrast); font-weight: 800; }
+.page :global(.conceptCard) { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-content: start; align-items: center; column-gap: .85rem; row-gap: .7rem; }
+.page :global(.conceptCard > .conceptIcon) { grid-column: 1; grid-row: 1; margin: 0; }
+.page :global(.conceptCard > h3) { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; margin: 0; }
+.page :global(.conceptCard > p) { grid-column: 1 / -1; margin: 0; }
 .page :global(.topicWrapper .stepNo), .page :global(.topicWrapper .stepNumber),
 .page :global(.topicWrapper .layerNumber), .page :global(.topicWrapper .ideaNumber) {
     border-color: var(--color-primary);
