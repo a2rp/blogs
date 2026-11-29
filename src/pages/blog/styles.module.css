@@ -347,7 +347,7 @@
 .page :global(.layerFlow .layerCard > p) { grid-column: 1 / -1; margin: 0; font-size: .96rem; line-height: 1.7; }
 .page :global(.stepsGrid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.4rem; }
 .page :global(.stepsGrid > .stepCard) { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
-.page :global(.stepsGrid .stepTop) { display: flex; align-items: center; justify-content: flex-start; gap: .8rem; margin: 0; }
+.page :global(.stepsGrid .stepTop) { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin: 0; }
 .page :global(.stepsGrid .stepCard > h3), .page :global(.stepsGrid .stepCard > p) { margin: 0; }
 .page :global(.stepsGrid .stepCard > p) { font-size: .96rem; line-height: 1.7; }
 .page :global(.miniCard:has(> .miniIcon)) { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-content: start; align-items: center; column-gap: .85rem; row-gap: .7rem; }
