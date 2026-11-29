@@ -166,7 +166,7 @@
 }
 .page :global(.badge svg), .page :global(.quickIcon svg), .page :global(.sectionIcon svg), .page :global(.calloutIcon svg),
 .page :global(.analogyIcon svg), .page :global(.featureIcon svg), .page :global(.termIcon svg), .page :global(.whyIcon svg),
-.page :global(.flowIcon svg), .page :global(.stepIcon svg), .page :global(.conceptIcon svg), .page :global(.exampleIcon svg), .page :global(.jobIcon svg), .page :global(.miniIcon svg), .page :global(.warningIcon svg), .page :global(.useIcon svg), .page :global(.coreIdeaIcon svg) { display: block; width: 1.15rem; height: 1.15rem; flex: none; }
+.page :global(.flowIcon svg), .page :global(.stepIcon svg), .page :global(.conceptIcon svg), .page :global(.exampleIcon svg), .page :global(.jobIcon svg), .page :global(.miniIcon svg), .page :global(.warningIcon svg), .page :global(.useIcon svg), .page :global(.coreIdeaIcon svg), .page :global(.detailIcon svg) { display: block; width: 1.15rem; height: 1.15rem; flex: none; }
 .page :global(.heroInner > h1) { margin-block: 0 1rem; color: #f8fafc; }
 .page :global(.lead) { max-width: 66ch; margin: 0; color: #e2e8f0; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.8; }
 
@@ -183,13 +183,13 @@
 .page :global(.shareWrap .sc-fujAuS) { color: #86efac; font-size: .85rem; }
 .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
 .page :global(.mythGrid), .page :global(.faqList), .page :global(.termsGrid), .page :global(.examplesGrid),
-.page :global(.flowGrid), .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid),
+.page :global(.flowGrid), .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid), .page :global(.detailGrid),
 .page :global(.resourceGrid) {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.4rem;
 }
 .page :global(.heroQuickCard), .page :global(.analogyCard), .page :global(.featureCard), .page :global(.whyCard),
 .page :global(.mythCard), .page :global(.faqCard), .page :global(.termCard), .page :global(.exampleCard),
-.page :global(.flowCard), .page :global(.conceptCard), .page :global(.stepCard), .page :global(.comparisonCard), .page :global(.jobCard), .page :global(.miniCard), .page :global(.warningCard), .page :global(.useCard), .page :global(.coreIdeaCard) {
+.page :global(.flowCard), .page :global(.conceptCard), .page :global(.stepCard), .page :global(.comparisonCard), .page :global(.jobCard), .page :global(.miniCard), .page :global(.warningCard), .page :global(.useCard), .page :global(.coreIdeaCard), .page :global(.detailCard) {
     min-width: 0; padding: 1.2rem; border: 1px solid var(--article-border); border-radius: 1rem;
     background: var(--article-card); box-shadow: 0 .65rem 1.8rem var(--color-shadow);
 }
@@ -258,7 +258,7 @@
 .page :global(.partCard p) { margin: 0; color: var(--article-muted); font-size: .94rem; line-height: 1.7; }
 .page :global(.heroQuickCard), .page :global(.analogyCard), .page :global(.featureCard), .page :global(.whyCard),
 .page :global(.mythCard), .page :global(.faqCard), .page :global(.termCard), .page :global(.exampleCard),
-.page :global(.flowCard), .page :global(.conceptCard), .page :global(.stepCard), .page :global(.comparisonCard), .page :global(.jobCard), .page :global(.miniCard), .page :global(.warningCard), .page :global(.useCard), .page :global(.coreIdeaCard) {
+.page :global(.flowCard), .page :global(.conceptCard), .page :global(.stepCard), .page :global(.comparisonCard), .page :global(.jobCard), .page :global(.miniCard), .page :global(.warningCard), .page :global(.useCard), .page :global(.coreIdeaCard), .page :global(.detailCard) {
     transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
 }
 .page :global(.heroQuickCard) { display: flex; align-items: flex-start; gap: .85rem; border-color: rgb(255 255 255 / 15%); background: rgb(15 23 42 / 72%); backdrop-filter: blur(10px); }
@@ -266,11 +266,11 @@
 .page :global(.heroQuickCard strong) { color: #fff; }
 .page :global(.heroQuickCard p), .page :global(.callout p), .page :global(.analogyCard p), .page :global(.featureCard p),
 .page :global(.whyCard p), .page :global(.mythCard p), .page :global(.faqCard p), .page :global(.termCard p),
-.page :global(.exampleCard p), .page :global(.flowCard p), .page :global(.conceptCard p), .page :global(.stepCard p), .page :global(.jobCard p), .page :global(.miniCard p), .page :global(.warningCard p), .page :global(.useCard p), .page :global(.coreIdeaCard p),
+.page :global(.exampleCard p), .page :global(.flowCard p), .page :global(.conceptCard p), .page :global(.stepCard p), .page :global(.jobCard p), .page :global(.miniCard p), .page :global(.warningCard p), .page :global(.useCard p), .page :global(.coreIdeaCard p), .page :global(.detailCard p),
 .page :global(.comparisonCard p) { margin: 0; font-size: .96rem; line-height: 1.7; }
 .page :global(.quickIcon), .page :global(.sectionIcon), .page :global(.calloutIcon), .page :global(.analogyIcon),
 .page :global(.featureIcon), .page :global(.termIcon), .page :global(.whyIcon), .page :global(.flowIcon),
-.page :global(.stepIcon), .page :global(.conceptIcon), .page :global(.exampleIcon), .page :global(.jobIcon), .page :global(.miniIcon), .page :global(.warningIcon), .page :global(.useIcon), .page :global(.coreIdeaIcon) {
+.page :global(.stepIcon), .page :global(.conceptIcon), .page :global(.exampleIcon), .page :global(.jobIcon), .page :global(.miniIcon), .page :global(.warningIcon), .page :global(.useIcon), .page :global(.coreIdeaIcon), .page :global(.detailIcon) {
     display: inline-grid; width: 2.6rem; height: 2.6rem; flex: none; place-items: center; border: 1px solid var(--article-border);
     border-radius: .8rem; background: var(--article-card-soft); color: var(--color-primary);
 }
@@ -332,6 +332,10 @@
 .page :global(.coreIdeaCard > .coreIdeaIcon) { grid-column: 1; grid-row: 1; margin: 0; }
 .page :global(.coreIdeaCard > h3) { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; margin: 0; }
 .page :global(.coreIdeaCard > p) { grid-column: 1 / -1; margin: 0; }
+.page :global(.detailCard) { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-content: start; align-items: center; column-gap: .85rem; row-gap: .7rem; }
+.page :global(.detailCard > .detailIcon) { grid-column: 1; grid-row: 1; margin: 0; }
+.page :global(.detailCard > h3) { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; margin: 0; }
+.page :global(.detailCard > p) { grid-column: 1 / -1; margin: 0; }
 .page :global(.topicWrapper .stepNo), .page :global(.topicWrapper .stepNumber),
 .page :global(.topicWrapper .layerNumber), .page :global(.topicWrapper .ideaNumber) {
     border-color: var(--color-primary);
@@ -383,7 +387,7 @@
     .page :global(.heroQuickCard:hover), .page :global(.analogyCard:hover), .page :global(.featureCard:hover),
     .page :global(.whyCard:hover), .page :global(.mythCard:hover), .page :global(.faqCard:hover),
     .page :global(.termCard:hover), .page :global(.exampleCard:hover), .page :global(.flowCard:hover),
-    .page :global(.conceptCard:hover), .page :global(.stepCard:hover), .page :global(.comparisonCard:hover), .page :global(.jobCard:hover), .page :global(.miniCard:hover), .page :global(.warningCard:hover), .page :global(.useCard:hover), .page :global(.coreIdeaCard:hover), .page :global(.layerFlow > .layerCard:hover) {
+    .page :global(.conceptCard:hover), .page :global(.stepCard:hover), .page :global(.comparisonCard:hover), .page :global(.jobCard:hover), .page :global(.miniCard:hover), .page :global(.warningCard:hover), .page :global(.useCard:hover), .page :global(.coreIdeaCard:hover), .page :global(.detailCard:hover), .page :global(.layerFlow > .layerCard:hover) {
         transform: translateY(-2px);
         border-color: color-mix(in srgb, var(--color-primary) 40%, var(--article-border));
         box-shadow: 0 .9rem 2rem var(--color-shadow);
@@ -391,14 +395,14 @@
     .page :global(.partIcon), .page :global(.quickIcon), .page :global(.sectionIcon),
     .page :global(.calloutIcon), .page :global(.analogyIcon), .page :global(.featureIcon),
     .page :global(.termIcon), .page :global(.whyIcon), .page :global(.flowIcon),
-    .page :global(.stepIcon), .page :global(.conceptIcon), .page :global(.exampleIcon), .page :global(.jobIcon), .page :global(.miniIcon), .page :global(.warningIcon), .page :global(.useIcon), .page :global(.coreIdeaIcon) {
+    .page :global(.stepIcon), .page :global(.conceptIcon), .page :global(.exampleIcon), .page :global(.jobIcon), .page :global(.miniIcon), .page :global(.warningIcon), .page :global(.useIcon), .page :global(.coreIdeaIcon), .page :global(.detailIcon) {
         transition: transform .2s ease, background-color .2s ease, color .2s ease;
     }
     .page :global(.partCard:hover .partIcon), .page :global(.heroQuickCard:hover .quickIcon),
     .page :global(.analogyCard:hover .analogyIcon), .page :global(.featureCard:hover .featureIcon),
     .page :global(.whyCard:hover .whyIcon), .page :global(.termCard:hover .termIcon),
     .page :global(.flowCard:hover .flowIcon), .page :global(.stepCard:hover .stepIcon),
-    .page :global(.conceptCard:hover .conceptIcon), .page :global(.exampleCard:hover .exampleIcon), .page :global(.jobCard:hover .jobIcon), .page :global(.miniCard:hover .miniIcon), .page :global(.warningCard:hover .warningIcon), .page :global(.useCard:hover .useIcon), .page :global(.coreIdeaCard:hover .coreIdeaIcon) {
+    .page :global(.conceptCard:hover .conceptIcon), .page :global(.exampleCard:hover .exampleIcon), .page :global(.jobCard:hover .jobIcon), .page :global(.miniCard:hover .miniIcon), .page :global(.warningCard:hover .warningIcon), .page :global(.useCard:hover .useIcon), .page :global(.coreIdeaCard:hover .coreIdeaIcon), .page :global(.detailCard:hover .detailIcon) {
         transform: scale(1.06) rotate(-3deg);
         background-color: color-mix(in srgb, var(--color-primary) 18%, var(--article-card-soft));
     }
@@ -573,7 +577,7 @@
 @media (max-width: 900px) {
     .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
     .page :global(.mythGrid), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.exampleGrid), .page :global(.signsGrid), .page :global(.flowGrid),
-    .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.stepsGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid),
+    .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.stepsGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid), .page :global(.detailGrid),
     .page :global(.layerFlow),
     .page :global(.resourceGrid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -592,11 +596,11 @@
     .page :global(.lead) { font-size: 1rem; }
     .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
     .page :global(.mythGrid), .page :global(.faqList), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.exampleGrid), .page :global(.signsGrid),
-    .page :global(.flowGrid), .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.stepsGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid), .page :global(.layerFlow),
+    .page :global(.flowGrid), .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.stepsGrid), .page :global(.comparisonGrid), .page :global(.jobGrid), .page :global(.miniGrid), .page :global(.warningGrid), .page :global(.usesGrid), .page :global(.coreIdeaGrid), .page :global(.detailGrid), .page :global(.layerFlow),
     .page :global(.resourceGrid) { grid-template-columns: 1fr; }
     .page :global(.heroQuickCard), .page :global(.analogyCard), .page :global(.featureCard), .page :global(.whyCard),
     .page :global(.mythCard), .page :global(.faqCard), .page :global(.termCard), .page :global(.exampleCard),
-    .page :global(.flowCard), .page :global(.conceptCard), .page :global(.stepCard), .page :global(.comparisonCard), .page :global(.jobCard), .page :global(.miniCard), .page :global(.warningCard), .page :global(.useCard), .page :global(.coreIdeaCard), .page :global(.layerFlow > .layerCard) { padding: 1rem; }
+    .page :global(.flowCard), .page :global(.conceptCard), .page :global(.stepCard), .page :global(.comparisonCard), .page :global(.jobCard), .page :global(.miniCard), .page :global(.warningCard), .page :global(.useCard), .page :global(.coreIdeaCard), .page :global(.detailCard), .page :global(.layerFlow > .layerCard) { padding: 1rem; }
     .page :global(.sectionHead) { align-items: flex-start; gap: .7rem; }
     .page :global(.sectionHead .sectionIcon) { width: 2.4rem; height: 2.4rem; }
     .page :global(th), .page :global(td) { padding: .55rem; }
