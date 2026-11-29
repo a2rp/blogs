@@ -643,6 +643,46 @@
     font-size: .875rem;
 }
 
+/* Shared fallback styling for article sections with page-specific class names. */
+.page :global(:where(.topicWrapper [class*="Grid"])) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.35rem;
+}
+.page :global(:where(.topicWrapper [class*="Card"])) {
+    min-width: 0;
+    padding: 1.2rem;
+    border: 1px solid var(--article-border);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 4%, var(--article-card)), var(--article-card) 58%);
+    box-shadow: 0 .55rem 1.5rem var(--color-shadow);
+}
+.page :global(:where(.topicWrapper [class*="Card"] > :last-child)) { margin-bottom: 0; }
+.page :global(:where(.topicWrapper [class*="Icon"])) {
+    display: inline-grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: none;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--article-border));
+    border-radius: .8rem;
+    background: color-mix(in srgb, var(--color-primary) 11%, var(--article-card-soft));
+    color: var(--color-primary);
+}
+.page :global(:where(.topicWrapper [class*="Icon"] svg)) { display: block; width: 1.15rem; height: 1.15rem; }
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+    .page :global(:where(.topicWrapper [class*="Card"])) {
+        transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .page :global(:where(.topicWrapper [class*="Card"]:hover)) {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--color-primary) 40%, var(--article-border));
+        box-shadow: 0 .9rem 2rem var(--color-shadow);
+    }
+}
+
 @media (max-width: 900px) {
     .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
     .page :global(.mythGrid), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.exampleGrid), .page :global(.signsGrid), .page :global(.flowGrid),
