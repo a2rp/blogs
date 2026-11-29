@@ -659,6 +659,14 @@
     box-shadow: 0 .55rem 1.5rem var(--color-shadow);
 }
 .page :global(:where(.topicWrapper [class*="Card"] > :last-child)) { margin-bottom: 0; }
+.page :global(:where(.topicWrapper [class*="Card"] > [class*="Top"])) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .8rem;
+    margin-bottom: .65rem;
+}
+.page :global(:where(.topicWrapper [class*="Card"] > [class*="Top"] > h3)) { margin: 0; }
 .page :global(:where(.topicWrapper [class*="Icon"])) {
     display: inline-grid;
     width: 2.65rem;
