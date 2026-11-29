@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import post from "../../../data/posts/101-romantic-ideas.js";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
 const IDEAS_PER_PAGE = 12;
+const PAGE_SIZE_OPTIONS = [12, 24, 48, 101];
 const IDEAS_MARKER = "<!--ROMANTIC_IDEAS_PAGINATION-->";
 const SEARCH_BOX_MARKER = "<!--ROMANTIC_IDEAS_SEARCH_BOX-->";
 const COUNT_MARKER = "<!--ROMANTIC_IDEAS_SEARCH_COUNT-->";
@@ -61,7 +63,7 @@ const prepareArticle = (articleHtml) => {
     };
 };
 
-const IdeaPagination = ({ pageCount, currentPage, setCurrentPage, firstIndex, resultCount }) => {
+const IdeaPagination = ({ pageCount, currentPage, setCurrentPage, firstIndex, resultCount, pageSize, setPageSize }) => {
     const pages = getVisiblePages(pageCount, currentPage);
 
     return (
@@ -93,6 +95,12 @@ const IdeaPagination = ({ pageCount, currentPage, setCurrentPage, firstIndex, re
                     Next
                 </button>
             </div>
+            <label className="paginationSizeLabel">
+                Ideas per page
+                <select className="paginationSize" value={pageSize} onChange={(event) => setPageSize(Number(event.target.value))} aria-label="Ideas per page">
+                    {PAGE_SIZE_OPTIONS.map((size) => <option key={size} value={size}>{size === 101 ? "All 101" : size}</option>)}
+                </select>
+            </label>
         </nav>
     );
 };
@@ -100,18 +108,41 @@ const IdeaPagination = ({ pageCount, currentPage, setCurrentPage, firstIndex, re
 const ArchivedArticle = () => {
     const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
     const article = useMemo(() => prepareArticle(articleHtml), [articleHtml]);
-    const [query, setQuery] = useState("");
-    const [currentPage, setCurrentPage] = useState(1);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const query = searchParams.get("q") ?? "";
+    const requestedPage = Math.max(1, Number.parseInt(searchParams.get("page") ?? "1", 10) || 1);
+    const requestedPageSize = Number.parseInt(searchParams.get("perPage") ?? String(IDEAS_PER_PAGE), 10);
+    const pageSize = PAGE_SIZE_OPTIONS.includes(requestedPageSize) ? requestedPageSize : IDEAS_PER_PAGE;
+
+    const updateUrl = (updates, options) => {
+        setSearchParams((currentParams) => {
+            const nextParams = new URLSearchParams(currentParams);
+            Object.entries(updates).forEach(([key, value]) => {
+                if (value === null || value === "") nextParams.delete(key);
+                else nextParams.set(key, String(value));
+            });
+            return nextParams;
+        }, options);
+    };
 
     if (!article) {
         return <article className={styles.page} aria-label={post.title} dangerouslySetInnerHTML={{ __html: articleHtml }} />;
     }
 
     const filteredIdeas = article.ideas.filter((idea) => idea.searchableText.includes(query.trim().toLowerCase()));
-    const pageCount = Math.ceil(filteredIdeas.length / IDEAS_PER_PAGE);
-    const safePage = Math.min(currentPage, Math.max(pageCount, 1));
-    const firstIndex = (safePage - 1) * IDEAS_PER_PAGE;
-    const visibleIdeas = filteredIdeas.slice(firstIndex, firstIndex + IDEAS_PER_PAGE);
+    const pageCount = Math.max(1, Math.ceil(filteredIdeas.length / pageSize));
+    const currentPage = Math.min(requestedPage, pageCount);
+    const firstIndex = (currentPage - 1) * pageSize;
+    const visibleIdeas = filteredIdeas.slice(firstIndex, firstIndex + pageSize);
+
+    const setCurrentPage = (nextPage) => {
+        const page = typeof nextPage === "function" ? nextPage(currentPage) : nextPage;
+        updateUrl({ page: page <= 1 ? null : page });
+    };
+
+    const setPageSize = (size) => {
+        updateUrl({ perPage: size === IDEAS_PER_PAGE ? null : size, page: null });
+    };
 
     return (
         <article className={styles.page} aria-label={post.title}>
@@ -129,8 +160,7 @@ const ArchivedArticle = () => {
                                         aria-label="Search romantic ideas"
                                         value={query}
                                         onChange={(event) => {
-                                            setQuery(event.target.value);
-                                            setCurrentPage(1);
+                                            updateUrl({ q: event.target.value, page: null }, { replace: true });
                                         }}
                                     />
                                 </div>
@@ -156,13 +186,15 @@ const ArchivedArticle = () => {
                                 ) : (
                                     <p className="helperText">Try another word or idea number.</p>
                                 )}
-                                {pageCount > 1 && (
+                                {filteredIdeas.length > 0 && (
                                     <IdeaPagination
                                         pageCount={pageCount}
-                                        currentPage={safePage}
+                                        currentPage={currentPage}
                                         setCurrentPage={setCurrentPage}
                                         firstIndex={firstIndex}
                                         resultCount={filteredIdeas.length}
+                                        pageSize={pageSize}
+                                        setPageSize={setPageSize}
                                     />
                                 )}
                                 <div dangerouslySetInnerHTML={{ __html: section.afterIdeas }} />
