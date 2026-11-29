@@ -113,6 +113,7 @@
 @media (max-width: 640px) {
     .pagination {
         width: min(100% - 1.25rem, 76rem);
+        grid-template-columns: minmax(0, 1fr);
         gap: .65rem;
     }
 
