@@ -667,6 +667,26 @@
     margin-bottom: .65rem;
 }
 .page :global(:where(.topicWrapper [class*="Card"] > [class*="Top"] > h3)) { margin: 0; }
+.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3))) {
+    display: grid;
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    column-gap: .85rem;
+    row-gap: .65rem;
+}
+.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3) > [class*="Icon"])) {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+}
+.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3) > h3)) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0;
+}
+.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3) > :not([class*="Icon"]):not(h3))) { grid-column: 1 / -1; }
 .page :global(:where(.topicWrapper [class*="Icon"])) {
     display: inline-grid;
     width: 2.65rem;
