@@ -35,7 +35,7 @@ const Breadcrumbs = ({ items, homeLabel = "Home", ariaLabel = "Breadcrumb" }) =>
         return [{ label: homeLabel, to: "/" }, { label: "Page not found" }];
     })();
 
-    if (!crumbs.length) return null;
+    if (normalizedPath === "/" || !crumbs.length) return null;
 
     return (
         <nav className={styles.breadcrumbs} aria-label={ariaLabel}>
