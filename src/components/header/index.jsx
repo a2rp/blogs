@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import blogNavigation from "../../data/blogNavigation.js";
 import styles from "./styles.module.css";
 
@@ -22,6 +22,9 @@ const Header = () => {
     const [search, setSearch] = useState("");
     const [theme, setTheme] = useState(getInitialTheme);
     const menuOpenRef = useRef(false);
+    const articleLinksRef = useRef(null);
+    const { pathname } = useLocation();
+    const normalizedSearch = search.trim().toLowerCase();
 
     useEffect(() => {
         menuOpenRef.current = isMenuOpen;
@@ -70,7 +73,23 @@ const Header = () => {
         };
     }, [isMenuOpen]);
 
-    const normalizedSearch = search.trim().toLowerCase();
+    useEffect(() => {
+        if (!isMenuOpen) return undefined;
+
+        const activeLink = articleLinksRef.current?.querySelector('[aria-current="page"]');
+        if (!activeLink) return undefined;
+
+        const frame = window.requestAnimationFrame(() => {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            activeLink.scrollIntoView({
+                block: "center",
+                behavior: reduceMotion ? "auto" : "smooth",
+            });
+        });
+
+        return () => window.cancelAnimationFrame(frame);
+    }, [isMenuOpen, pathname, normalizedSearch]);
+
     const visibleBlogs = blogNavigation.filter(({ title }) =>
         title.toLowerCase().includes(normalizedSearch),
     );
@@ -150,13 +169,13 @@ const Header = () => {
                         />
                     </label>
 
-                    <ul className={styles.articleLinks}>
+                    <ul className={styles.articleLinks} ref={articleLinksRef}>
                         {visibleBlogs.map(({ slug, title, publishedDate, heroImage, heroImageAlt }) => (
                             <li key={slug}>
                                 <NavLink
                                     to={`/blog/${slug}`}
                                     className={({ isActive }) =>
-                                        `${styles.link} ${styles.articleLink} ${isActive ? styles.active : ""}`
+                                        `${styles.link} ${styles.articleLink} ${isActive ? "active" : ""}`
                                     }
                                     onClick={closeMenu}
                                 >

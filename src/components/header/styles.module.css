@@ -172,10 +172,17 @@
         text-decoration: none;
         transition: background-color 150ms ease, border-color 150ms ease;
 
-        &:hover,
-        &:global(.active) {
+        &:hover {
             background: var(--color-surface-muted);
             border-color: var(--color-border);
+        }
+
+        &:global(.active) {
+            border-color: color-mix(in srgb, var(--color-primary) 68%, var(--color-border));
+            background: linear-gradient(105deg,
+                color-mix(in srgb, var(--color-primary) 22%, var(--color-surface-muted)),
+                var(--color-surface-muted) 72%);
+            box-shadow: inset 3px 0 0 var(--color-primary), 0 5px 18px var(--color-shadow);
         }
 
         &:focus-visible {
@@ -248,6 +255,15 @@
             text-overflow: ellipsis;
             -webkit-box-orient: vertical;
             -webkit-line-clamp: 2;
+        }
+
+        &:global(.active) .articleTitle {
+            color: var(--color-primary);
+            font-weight: 750;
+        }
+
+        &:global(.active) .articleImage {
+            border-color: color-mix(in srgb, var(--color-primary) 68%, var(--color-border));
         }
 
         time {
