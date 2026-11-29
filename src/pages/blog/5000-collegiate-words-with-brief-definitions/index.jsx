@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import post from "../../../data/posts/5000-collegiate-words-with-brief-definitions.js";
+import heroImage from "./images/5000-collegiate-words-with-brief-definitions.jpg";
 import GlossaryBrowser from "../../../components/glossaryBrowser/index.jsx";
 import collegiateWords from "./words.js";
 import styles from "../styles.module.css";
@@ -42,7 +43,7 @@ const prepareGlossaryArticle = (articleHtml) => {
 };
 
 const ArchivedArticle = () => {
-    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
+    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL).replace(import.meta.env.BASE_URL + post.heroImage, heroImage);
     const preparedArticle = useMemo(() => prepareGlossaryArticle(articleHtml), [articleHtml]);
 
     if (!preparedArticle) {

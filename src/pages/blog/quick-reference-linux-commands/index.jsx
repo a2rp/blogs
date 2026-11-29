@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import post from "../../../data/posts/quick-reference-linux-commands.js";
+import heroImage from "./images/quick-reference-linux-commands.jpg";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
@@ -12,7 +13,7 @@ const ArchivedArticle = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const categoryParam = searchParams.get("category");
     const selectedCategory = categories.find((category) => category.toLowerCase() === categoryParam?.toLowerCase()) ?? "All";
-    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
+    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL).replace(import.meta.env.BASE_URL + post.heroImage, heroImage);
     const articleMarkup = useMemo(() => ({ __html: articleHtml }), [articleHtml]);
 
     useEffect(() => {

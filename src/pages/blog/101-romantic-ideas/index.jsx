@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import post from "../../../data/posts/101-romantic-ideas.js";
+import heroImage from "./images/101-romantic-ideas.jpg";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
@@ -106,7 +107,7 @@ const IdeaPagination = ({ pageCount, currentPage, setCurrentPage, firstIndex, re
 };
 
 const ArchivedArticle = () => {
-    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
+    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL).replace(import.meta.env.BASE_URL + post.heroImage, heroImage);
     const article = useMemo(() => prepareArticle(articleHtml), [articleHtml]);
     const [searchParams, setSearchParams] = useSearchParams();
     const query = searchParams.get("q") ?? "";

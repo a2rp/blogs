@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import post from "../../../data/posts/1000-most-common-words-in-english.js";
+import heroImage from "./images/1000-most-common-words-in-english.jpg";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
@@ -91,7 +92,7 @@ const WordPagination = ({ pageCount, currentPage, onPageChange, startIndex, resu
 );
 
 const ArchivedArticle = () => {
-    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
+    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL).replace(import.meta.env.BASE_URL + post.heroImage, heroImage);
     const article = useMemo(() => prepareArticle(articleHtml), [articleHtml]);
     const [searchParams, setSearchParams] = useSearchParams();
     const query = searchParams.get("q") ?? "";

@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import post from "../../../data/posts/basic-computer-terminology.js";
+import heroImage from "./images/basic-computer-terminology.jpg";
 import styles from "../styles.module.css";
 import "../archiveStyles.css";
 
 const ArchivedArticle = () => {
     const articleRef = useRef(null);
-    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL);
+    const articleHtml = post.contentHtml.replaceAll("{{BASE_URL}}", import.meta.env.BASE_URL).replace(import.meta.env.BASE_URL + post.heroImage, heroImage);
 
     useEffect(() => {
         const article = articleRef.current;
