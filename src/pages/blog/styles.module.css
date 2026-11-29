@@ -242,6 +242,11 @@
 .page :global(.termBody h3) { margin-top: .15rem; }
 .page :global(.flowTop) { display: flex; align-items: center; gap: .75rem; margin-bottom: .85rem; }
 .page :global(.flowIndex) { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: var(--color-primary); color: var(--color-primary-contrast); font-weight: 800; }
+.page :global(.topicWrapper .stepNumber), .page :global(.topicWrapper .layerNumber), .page :global(.topicWrapper .ideaNumber) {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+}
 .page :global(.exampleList) { display: grid; gap: .75rem; padding: 0; list-style: none; }
 .page :global(.exampleList li) { margin: 0; padding: .95rem 1rem; border: 1px solid var(--article-border); border-radius: .8rem; background: var(--article-card); }
 .page :global(.topicWrapper > section:last-child) { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--article-border); border-radius: 1rem; background: var(--article-card-soft); }
