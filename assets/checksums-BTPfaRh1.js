@@ -1,1 +1,0 @@
-import{Kt as e,St as t}from"./index-Bk_wbcTC.js";import{t as n}from"./styles.module-Bjds1NPz.js";var r=e(),i=()=>{let e=t.contentHtml.replaceAll(`{{BASE_URL}}`,`/blogs/`);return(0,r.jsx)(`article`,{className:n.page,"aria-label":t.title,dangerouslySetInnerHTML:{__html:e}})};export{i as default};
