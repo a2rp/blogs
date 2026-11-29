@@ -276,6 +276,12 @@
     color: var(--color-primary-contrast);
     -webkit-text-fill-color: var(--color-primary-contrast);
 }
+/* Keep glossary letter badges readable in both archived and interactive views. */
+.page :global(.letterHeader .letterBadge) {
+    background: var(--color-primary);
+    color: var(--color-primary-contrast);
+    -webkit-text-fill-color: var(--color-primary-contrast);
+}
 .page :global(.exampleList) { display: grid; gap: .75rem; padding: 0; list-style: none; }
 .page :global(.exampleList li) { margin: 0; padding: .95rem 1rem; border: 1px solid var(--article-border); border-radius: .8rem; background: var(--article-card); }
 .page :global(.topicWrapper > section:last-child) { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--article-border); border-radius: 1rem; background: var(--article-card-soft); }

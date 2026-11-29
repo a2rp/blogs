@@ -144,6 +144,14 @@
     margin: 0;
 }
 
+.resultsHeading svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
 .pageSizeLabel {
     display: inline-flex;
     align-items: center;
