@@ -312,6 +312,18 @@
 }
 .page :global(.exampleList) { display: grid; gap: .75rem; padding: 0; list-style: none; }
 .page :global(.exampleList li) { margin: 0; padding: .95rem 1rem; border: 1px solid var(--article-border); border-radius: .8rem; background: var(--article-card); }
+.page :global(.exampleGrid) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.page :global(.exampleGrid > .exampleCard:has(> .exampleIcon)) {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    column-gap: .85rem;
+    row-gap: .7rem;
+}
+.page :global(.exampleGrid > .exampleCard > .exampleIcon) { grid-column: 1; grid-row: 1; margin: 0; }
+.page :global(.exampleGrid > .exampleCard > h3) { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+.page :global(.exampleGrid > .exampleCard > p) { grid-column: 1 / -1; margin: 0; }
 .page :global(.topicWrapper > section:last-child) { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--article-border); border-radius: 1rem; background: var(--article-card-soft); }
 .page :global(.topicWrapper > section:last-child h2) { margin-bottom: .8rem; }
 .page :global(.topicWrapper > section:last-child p:last-child) { margin-bottom: 0; }
@@ -520,7 +532,7 @@
 
 @media (max-width: 900px) {
     .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
-    .page :global(.mythGrid), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.flowGrid),
+    .page :global(.mythGrid), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.exampleGrid), .page :global(.flowGrid),
     .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.comparisonGrid),
     .page :global(.resourceGrid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -538,7 +550,7 @@
     .page :global(.heroInner > h1) { font-size: clamp(2rem, 10vw, 3rem); }
     .page :global(.lead) { font-size: 1rem; }
     .page :global(.heroQuickGrid), .page :global(.analogyGrid), .page :global(.featureGrid), .page :global(.whyGrid),
-    .page :global(.mythGrid), .page :global(.faqList), .page :global(.termsGrid), .page :global(.examplesGrid),
+    .page :global(.mythGrid), .page :global(.faqList), .page :global(.termsGrid), .page :global(.examplesGrid), .page :global(.exampleGrid),
     .page :global(.flowGrid), .page :global(.conceptGrid), .page :global(.stepGrid), .page :global(.comparisonGrid),
     .page :global(.resourceGrid) { grid-template-columns: 1fr; }
     .page :global(.heroQuickCard), .page :global(.analogyCard), .page :global(.featureCard), .page :global(.whyCard),
