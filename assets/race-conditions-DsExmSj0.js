@@ -1,0 +1,1 @@
+import{Et as e,Jt as t}from"./index-PskhFmKG.js";import{t as n}from"./styles.module-CQY8AbYT.js";var r=`/blogs/assets/race-conditions-DaJPKSMJ.webp`,i=t(),a=()=>{let t=e.contentHtml.replaceAll(`{{BASE_URL}}`,`/blogs/`).replace(`/blogs/`+e.heroImage,r);return(0,i.jsx)(`article`,{className:n.page,"aria-label":e.title,dangerouslySetInnerHTML:{__html:t}})};export{a as default};
