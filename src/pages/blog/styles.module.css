@@ -311,6 +311,8 @@
 .page :global(.topicWrapper > section:not(:first-child)) { min-width: 0; }
 .page :global(.sectionHead) { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.1rem; }
 .page :global(.sectionHead .sectionIcon) { width: 2.8rem; height: 2.8rem; }
+.page :global(.topicWrapper > section > h2:has(> svg)) { display: flex; align-items: center; gap: .8rem; }
+.page :global(.topicWrapper > section > h2:has(> svg) > svg) { display: block; flex: none; }
 .page :global(.topicWrapper > section:not(:first-child) > p) { max-width: 78ch; }
 .page :global(.callout) { display: flex; align-items: flex-start; gap: .9rem; margin-block: 1.4rem; padding: 1.15rem 1.25rem; border: 1px solid color-mix(in srgb, var(--color-primary) 32%, var(--article-border)); border-radius: 1rem; background: color-mix(in srgb, var(--color-primary) 8%, var(--article-card)); }
 .page :global(.callout .calloutIcon) { border: 0; background: transparent; }
