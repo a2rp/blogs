@@ -44,7 +44,8 @@
     cursor: pointer;
     transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
-.page :global(button.active), .page :global(button[aria-pressed="true"]) {
+.page :global(.topicWrapper button.active.active),
+.page :global(.topicWrapper button[aria-pressed="true"][aria-pressed="true"]) {
     border-color: var(--color-primary);
     background: var(--color-primary);
     color: var(--color-primary-contrast);
