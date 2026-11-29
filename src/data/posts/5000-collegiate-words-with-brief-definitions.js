@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a refactored version of the old blog archive entry. The original post was essentially a large vocabulary list. Here it is reorganized into a cleaner searchable glossary layout so it is easier to browse, revise, and grow over time.",
   "publishedDate": "July 21, 2012",
   "publishedAt": "2012-07-21",
+  "updatedAt": "2012-07-21T11:43:05.207+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/5000-collegiate-words-with-brief-definitions.jpg",

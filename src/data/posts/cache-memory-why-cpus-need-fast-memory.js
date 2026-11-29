@@ -7,6 +7,7 @@ export default {
   "excerpt": "Modern processors are incredibly fast. The problem is that fetching data from slower memory takes time. Cache memory exists to reduce that delay. It keeps frequently needed instructions and data very...",
   "publishedDate": "Feb 01, 2026",
   "publishedAt": "2026-02-01",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/cache-memory.webp",

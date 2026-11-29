@@ -7,6 +7,7 @@ export default {
   "excerpt": "This topic looks small, but there is an important difference between the two names. UNIX has a historical naming story, while Linux is not a full form at all. Linux is the name of a kernel created by Linus Torvalds.",
   "publishedDate": "May 30, 2012",
   "publishedAt": "2012-05-30",
+  "updatedAt": "2012-07-20T16:40:54.133+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/full-form-of-unix-and-linux.jpg",

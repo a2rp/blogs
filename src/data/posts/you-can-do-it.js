@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive page preserves the original motivational post and presents it in a clearer, more structured format. The original message was visual and direct: difficult beginnings do not automatically decide the rest of a person&#x27;s life.",
   "publishedDate": "Date not recorded",
   "publishedAt": null,
+  "updatedAt": "2012-08-08T11:53:00.678+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/you-can-do-it.jpg",

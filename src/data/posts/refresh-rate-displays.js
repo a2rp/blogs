@@ -7,6 +7,7 @@ export default {
   "excerpt": "Refresh rate is one of the most important display ideas to understand if you want to know why some screens feel fluid and smooth while others feel more ordinary. Once you understand what 60 Hz, 120...",
   "publishedDate": "Aug 31, 2025",
   "publishedAt": "2025-08-31",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/refresh-rate.webp",

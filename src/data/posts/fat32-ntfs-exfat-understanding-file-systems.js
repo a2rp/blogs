@@ -7,6 +7,7 @@ export default {
   "excerpt": "A storage device is not useful just because it has space. It also needs a system that tells the computer how files should be stored, named, organized and found. That system is called a file system....",
   "publishedDate": "Jan 04, 2026",
   "publishedAt": "2026-01-04",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/file-systems.webp",

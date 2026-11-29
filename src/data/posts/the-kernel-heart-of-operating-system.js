@@ -7,6 +7,7 @@ export default {
   "excerpt": "If the operating system is a city, the kernel is the control room that keeps everything working. It manages the processor, memory, devices and system level rules. Most programs never directly control...",
   "publishedDate": "Feb 16, 2025",
   "publishedAt": "2025-02-16",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/kernel.webp",

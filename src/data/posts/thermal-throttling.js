@@ -7,6 +7,7 @@ export default {
   "excerpt": "A processor wants to run fast, but it also needs to stay within safe temperature limits. When heat goes too high, the system reduces speed to protect the hardware. That protective slowdown is called...",
   "publishedDate": "Sep 14, 2025",
   "publishedAt": "2025-09-14",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/thermal-throttling.webp",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "AM and PM are used in the 12-hour clock system to describe whether a time is before noon or after noon. GMT stands for Greenwich Mean Time and is an important reference point in world timekeeping.",
   "publishedDate": "August 20, 2012",
   "publishedAt": "2012-08-20",
+  "updatedAt": "2012-08-20T12:43:48.503+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/what-is-am-pm-and-gmt.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive note explains an old Windows XP customization method where the boot splash screen is changed by editing a copied kernel file and pointing the XP boot entry to that modified version.",
   "publishedDate": "July 18, 2012",
   "publishedAt": "2012-07-18",
+  "updatedAt": "2012-07-21T11:54:16.047+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/change-windows-xp-boot-screen.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "Task Manager often shows process names that look cryptic, suspicious, or just plain annoying. This page explains some of the common processes from the original archive and shows how to think about them more safely and clearly.",
   "publishedDate": "August 18, 2012",
   "publishedAt": "2012-08-18",
+  "updatedAt": "2012-08-18T17:20:48.243+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/what-is-that-process.jpg",

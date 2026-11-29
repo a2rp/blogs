@@ -7,6 +7,7 @@ export default {
   "excerpt": "A computer is full of hardware like graphics chips, sound devices, printers, storage controllers, keyboards, webcams and network adapters. But hardware does not automatically understand what the...",
   "publishedDate": "Mar 02, 2025",
   "publishedAt": "2025-03-02",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/drivers.webp",

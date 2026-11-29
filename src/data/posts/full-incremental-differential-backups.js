@@ -7,6 +7,7 @@ export default {
   "excerpt": "Backups are not just about making copies. They are about deciding how much data to copy, how often to copy it, how much storage to use, and how easy it should be to restore everything later. Full,...",
   "publishedDate": "Mar 01, 2026",
   "publishedAt": "2026-03-01",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/backups.webp",

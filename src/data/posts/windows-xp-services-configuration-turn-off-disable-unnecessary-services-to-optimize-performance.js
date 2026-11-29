@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive note was originally about reducing unnecessary background services in Windows XP to improve performance. The main practical idea was simple: review services that are not needed on a particular machine and set them to Manual instead of leaving ever",
   "publishedDate": "July 21, 2012",
   "publishedAt": "2012-07-21",
+  "updatedAt": "2012-07-21T01:12:05.309+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/windows-xp-services-configuration-turn-off-disable-unnecessary-services-to-optimize-performance.jpg",

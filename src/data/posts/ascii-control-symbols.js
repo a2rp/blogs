@@ -7,6 +7,7 @@ export default {
   "excerpt": "ASCII control symbols are special non-printable characters from the ASCII character set. They were created not to show visible letters or numbers, but to control things like text flow, cursor movement, spacing, alerts, and terminal behavior.",
   "publishedDate": "September 27, 2012",
   "publishedAt": "2012-09-27",
+  "updatedAt": "2012-09-27T11:41:21.136+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/ascii-control-symbols.jpg",

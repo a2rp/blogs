@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive note is built around a famous Sachin Tendulkar story often shared as an example of confidence, composure, and self-belief. It is not loud confidence. It is the kind that quietly makes a promise and then lives up to it.",
   "publishedDate": "August 3, 2012",
   "publishedAt": "2012-08-03",
+  "updatedAt": "2012-08-03T22:27:02.135+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/this-is-confidence.jpg",

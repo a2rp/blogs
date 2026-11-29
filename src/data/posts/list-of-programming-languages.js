@@ -7,6 +7,7 @@ export default {
   "excerpt": "Programming languages are the tools humans use to instruct computers. Over time, thousands of languages have been created for different goals such as system programming, web development, automation, mathematics, hardware design, scientific computing, education",
   "publishedDate": "September 10, 2012",
   "publishedAt": "2012-09-10",
+  "updatedAt": "2012-09-10T15:55:01.051+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/list-of-programming-languages.jpg",

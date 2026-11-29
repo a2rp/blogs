@@ -7,6 +7,7 @@ export default {
   "excerpt": "The original archive post presented a handwritten claim that 0 / 0 = 2 . It is an eye-catching puzzle, but mathematically the result is not correct. In standard arithmetic, 0 / 0 does not equal 2 . It is an indeterminate form .",
   "publishedDate": "July 21, 2012",
   "publishedAt": "2012-07-21",
+  "updatedAt": "2012-07-21T17:50:32.359+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/0-divided-by-0-equals-2.jpg",

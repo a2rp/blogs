@@ -7,6 +7,7 @@ export default {
   "excerpt": "A checksum is a calculated value used to check whether data changed by accident. It is one of the simplest and most important ideas in storage, networking, downloads, backups and data integrity. If...",
   "publishedDate": "Nov 09, 2025",
   "publishedAt": "2025-11-09",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/checksums.webp",

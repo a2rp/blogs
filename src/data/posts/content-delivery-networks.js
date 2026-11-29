@@ -7,6 +7,7 @@ export default {
   "excerpt": "A Content Delivery Network, or CDN, is a system of distributed servers placed in multiple locations around the world. Its purpose is simple - deliver content faster, closer and more efficiently to...",
   "publishedDate": "Dec 21, 2025",
   "publishedAt": "2025-12-21",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/cdn.webp",

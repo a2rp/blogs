@@ -7,6 +7,7 @@ export default {
   "excerpt": "An executable file is a file that can make a system perform an action, run a program, execute a script, apply settings, or trigger commands. That is very different from a normal file that only stores passive content like plain text, images, or audio.",
   "publishedDate": "January 15, 2013",
   "publishedAt": "2013-01-15",
+  "updatedAt": "2013-01-15T14:17:52.340+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/list-of-executable-file-extensions.jpg",

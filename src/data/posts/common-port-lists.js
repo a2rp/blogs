@@ -7,6 +7,7 @@ export default {
   "excerpt": "A port number helps identify a specific network service on a computer. When data reaches a machine, the port helps the operating system figure out which application or service should handle it. Think of the IP address as the building and the port as the room n",
   "publishedDate": "October 3, 2012",
   "publishedAt": "2012-10-03",
+  "updatedAt": "2012-10-03T11:22:42.499+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/common-port-lists.jpg",

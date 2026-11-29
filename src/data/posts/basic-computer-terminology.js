@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a refactored glossary based on the original archive note. It keeps the original spirit intact, but organizes the terms into cleaner sections so they are easier to study, revise, and browse.",
   "publishedDate": "August 8, 2012",
   "publishedAt": "2012-08-08",
+  "updatedAt": "2012-08-08T12:38:51.320+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/basic-computer-terminology.jpg",

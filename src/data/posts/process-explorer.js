@@ -7,6 +7,7 @@ export default {
   "excerpt": "Process Explorer is a Windows system utility that helps you inspect running processes in more detail than the normal Task Manager. It can show which files, folders, handles, and DLLs a process is using, making it extremely useful for debugging, troubleshooting",
   "publishedDate": "August 18, 2012",
   "publishedAt": "2012-08-18",
+  "updatedAt": "2012-08-18T05:16:08.321+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/process-explorer.jpg",

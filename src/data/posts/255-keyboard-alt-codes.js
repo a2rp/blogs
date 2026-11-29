@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page turns the old raw list into a searchable, grouped, copy-friendly reference. These Alt codes are commonly associated with classic Windows numeric keypad entry and older code page behavior, so actual results can vary by operating system, keyboard layou",
   "publishedDate": "July 14, 2012",
   "publishedAt": "2012-07-14",
+  "updatedAt": "2012-07-14T03:37:21.153+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/255-keyboard-alt-codes.jpg",

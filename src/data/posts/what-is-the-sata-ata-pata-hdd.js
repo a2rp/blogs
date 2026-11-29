@@ -7,6 +7,7 @@ export default {
   "excerpt": "These terms often get mixed together, but they do not all mean the same thing. ATA is a storage interface family, PATA and SATA are two versions of that interface idea, and HDD means hard disk drive, which is the storage device itself. Once you separate device",
   "publishedDate": "January 16, 2013",
   "publishedAt": "2013-01-16",
+  "updatedAt": "2013-01-16T14:16:29.090+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/what-is-the-sata-ata-pata-hdd.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "The Indian national flag did not appear in its final form all at once. It evolved through different stages during the freedom movement, with each version reflecting political struggle, national identity, and the growing idea of an independent India.",
   "publishedDate": "August 16, 2012",
   "publishedAt": "2012-08-16",
+  "updatedAt": "2012-08-16T10:19:35.432+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/indian-flag-evolution.jpg",

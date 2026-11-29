@@ -7,6 +7,7 @@ export default {
   "excerpt": "Websites handle many separate requests, but users expect continuity. You log in once and expect the site to remember you on the next page, the next click and the next refresh. Cookies and sessions...",
   "publishedDate": "Mar 12, 2026",
   "publishedAt": "2026-03-12",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/cookies-sessions.webp",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a cleaner, searchable rebuild of the original archive post. The old version had a useful rank-wise list but rough alignment. This version keeps the ranked vocabulary idea, makes it easier to browse, and supports hover details for future dictionary",
   "publishedDate": "July 21, 2012",
   "publishedAt": "2012-07-21",
+  "updatedAt": "2012-07-21T01:13:45.518+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/1000-most-common-words-in-english.jpg",

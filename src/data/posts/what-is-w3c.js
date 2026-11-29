@@ -7,6 +7,7 @@ export default {
   "excerpt": "W3C stands for the World Wide Web Consortium . It is the main standards organization that helps guide how the Web grows. Its role is to create specifications, recommendations, and guidelines so that the Web remains open, consistent, accessible, and usable acro",
   "publishedDate": "September 10, 2012",
   "publishedAt": "2012-09-10",
+  "updatedAt": "2012-09-10T07:47:23.330+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/what-is-w3c.jpg",

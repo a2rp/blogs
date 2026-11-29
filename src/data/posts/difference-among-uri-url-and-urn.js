@@ -7,6 +7,7 @@ export default {
   "excerpt": "URI, URL, and URN are related terms, but they are not the same thing. The easiest way to understand them is this: URI is the bigger category , and URL and URN are two different ways of identifying a resource inside that category.",
   "publishedDate": "April 5, 2013",
   "publishedAt": "2013-04-05",
+  "updatedAt": "2013-04-05T20:52:39.506+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/difference-among-uri-url-and-urn.jpg",

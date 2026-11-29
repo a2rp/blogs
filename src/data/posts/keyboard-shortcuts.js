@@ -7,6 +7,7 @@ export default {
   "excerpt": "Keyboard shortcuts are combinations of keys that perform actions quickly without using the mouse. They save time, reduce repetitive movement, and make everyday computer work much faster once they become muscle memory.",
   "publishedDate": "December 12, 2012",
   "publishedAt": "2012-12-12",
+  "updatedAt": "2012-12-12T20:19:11.255+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/keyboard-shortcuts.jpg",

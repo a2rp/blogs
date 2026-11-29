@@ -7,6 +7,7 @@ export default {
   "excerpt": "A bit is the smallest common unit of digital information and can store either 0 or 1. A byte is a group of bits. Historically, computers ended up standardizing on 8 bits per byte because 8 bits were enough to represent a useful range of values and characters w",
   "publishedDate": "August 8, 2012",
   "publishedAt": "2012-08-08",
+  "updatedAt": "2012-08-08T13:21:02.115+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/why-8-bits-1-byte.jpg",

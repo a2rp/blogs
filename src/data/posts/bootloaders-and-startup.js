@@ -7,6 +7,7 @@ export default {
   "excerpt": "A bootloader is one of the most important but least noticed parts of a computer's startup process. It sits between firmware and the operating system. Without it, your system would have power,...",
   "publishedDate": "Aug 03, 2025",
   "publishedAt": "2025-08-03",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/bootloaders.webp",

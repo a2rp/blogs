@@ -7,6 +7,7 @@ export default {
   "excerpt": "The periodic table is a structured arrangement of chemical elements. It organizes elements in a way that helps us understand their properties, patterns, and relationships. Instead of being a random chart of science symbols, it is one of the most useful maps in",
   "publishedDate": "August 20, 2012",
   "publishedAt": "2012-08-20",
+  "updatedAt": "2012-08-20T14:17:22.655+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/the-periodic-table.jpg",

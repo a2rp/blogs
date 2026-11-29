@@ -7,6 +7,7 @@ export default {
   "excerpt": "Spaghetti code is a slang term used for source code that is difficult to read, difficult to follow, and difficult to maintain because the logic is tangled together in a messy way. The name comes from the idea that the control flow looks like a bowl of spaghett",
   "publishedDate": "September 20, 2012",
   "publishedAt": "2012-09-20",
+  "updatedAt": "2012-09-20T22:47:25.505+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/spaghetti-code.jpg",

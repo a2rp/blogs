@@ -7,6 +7,7 @@ export default {
   "excerpt": "The OSI Model, or Open Systems Interconnection Model, is a conceptual framework that explains how data moves from one computer to another through a network. It breaks networking into 7 layers so each part of communication can be understood more clearly.",
   "publishedDate": "November 25, 2012",
   "publishedAt": "2012-11-25",
+  "updatedAt": "2012-11-25T04:18:34.145+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/osi-model.jpg",

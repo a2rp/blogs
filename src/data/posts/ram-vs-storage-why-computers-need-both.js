@@ -7,6 +7,7 @@ export default {
   "excerpt": "One of the most common beginner confusions in computing is this - if a laptop says 8 GB RAM and 512 GB SSD, what do those numbers actually mean? RAM and storage are both important, but they do...",
   "publishedDate": "Jan 19, 2025",
   "publishedAt": "2025-01-19",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/ram-storage.webp",

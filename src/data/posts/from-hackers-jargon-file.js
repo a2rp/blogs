@@ -7,6 +7,7 @@ export default {
   "excerpt": "The old post was a short reference pointing to the \"Hackers Jargon File\". In a cleaner and more useful form, this topic is really about understanding the language, humor, and culture of early hacker communities.",
   "publishedDate": "Date not recorded",
   "publishedAt": null,
+  "updatedAt": "2012-08-08T13:47:50.301+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/from-hackers-jargon-file.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "C does not provide built-in exception handling like modern languages that use try, catch, and throw. However, C does provide setjmp and longjmp , which can be used to build exception-like control flow in certain situations.",
   "publishedDate": "December 15, 2012",
   "publishedAt": "2012-12-15",
+  "updatedAt": "2012-12-15T15:37:10.690+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/exceptions-in-c.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "Some file types use both 3-letter and 4-letter extensions even though the file format is the same. A classic example is .tif and .tiff . The data inside the file can be identical. The difference is mainly historical and comes from older operating system limita",
   "publishedDate": "February 13, 2013",
   "publishedAt": "2013-02-13",
+  "updatedAt": "2013-02-20T13:31:01.479+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/why-both-3-and-4-letter-extensions.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "A motherboard chipset helps define how many important parts of a computer platform connect and work together. It is not the main brain like the CPU, but it plays a major supporting role in storage,...",
   "publishedDate": "Aug 17, 2025",
   "publishedAt": "2025-08-17",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/motherboard.webp",

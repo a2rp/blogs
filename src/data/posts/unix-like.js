@@ -7,6 +7,7 @@ export default {
   "excerpt": "A Unix-like operating system is a system that behaves in a way similar to Unix, even if it is not necessarily the same as original Unix and may not be formally certified as UNIX. In practical terms, it means the system follows many Unix ideas, conventions, and",
   "publishedDate": "May 30, 2012",
   "publishedAt": "2012-05-30",
+  "updatedAt": "2012-07-20T16:58:38.547+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/unix-like.jpg",

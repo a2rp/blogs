@@ -7,6 +7,7 @@ export default {
   "excerpt": "A common answer is seven continents , but some educational systems and geographic traditions use six . The reason is simple: continents are not defined only by pure geology. Historical teaching traditions and regional conventions also shape how they are counte",
   "publishedDate": "August 14, 2012",
   "publishedAt": "2012-08-14",
+  "updatedAt": "2012-08-14T11:51:12.212+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/six-or-seven-continents-on-earth.jpg",

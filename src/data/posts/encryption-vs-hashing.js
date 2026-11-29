@@ -7,6 +7,7 @@ export default {
   "excerpt": "Encryption and hashing are two of the most important concepts in computer security, but beginners often mix them up. They both transform data, yet their goals are very different. One is mainly for...",
   "publishedDate": "May 11, 2025",
   "publishedAt": "2025-05-11",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/encryption-hashing.webp",

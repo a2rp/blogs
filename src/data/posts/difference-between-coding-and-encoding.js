@@ -7,6 +7,7 @@ export default {
   "excerpt": "The difference depends on context, but in general coding usually means writing instructions for a computer, while encoding usually means converting data into a particular representation or format.",
   "publishedDate": "July 13, 2012",
   "publishedAt": "2012-07-13",
+  "updatedAt": "2012-07-13T16:15:43.228+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/difference-between-coding-and-encoding.jpg",

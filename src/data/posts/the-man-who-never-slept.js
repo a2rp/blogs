@@ -7,6 +7,7 @@ export default {
   "excerpt": "Leonardo da Vinci is remembered not just as a painter, but as one of history&#x27;s most extraordinary polymaths. He moved across art, science, engineering, anatomy, architecture, and invention with a level of curiosity that still feels almost unfair to the re",
   "publishedDate": "August 7, 2012",
   "publishedAt": "2012-08-07",
+  "updatedAt": "2012-08-07T12:15:18.970+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/the-man-who-never-slept.jpg",

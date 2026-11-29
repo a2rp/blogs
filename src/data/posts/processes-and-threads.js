@@ -7,6 +7,7 @@ export default {
   "excerpt": "Every time you open an app, the operating system creates a running environment for it. That environment is called a process. Inside that process, the actual lines of execution are called threads....",
   "publishedDate": "Sep 28, 2025",
   "publishedAt": "2025-09-28",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/processes-threads.webp",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "Operator precedence tells us which operator C evaluates first when an expression contains multiple operators. Without precedence rules, even a small expression would turn into a tiny battlefield of confusion.",
   "publishedDate": "August 20, 2012",
   "publishedAt": "2012-08-20",
+  "updatedAt": "2012-08-20T12:34:44.718+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/c-language-operator-precedence.jpg",

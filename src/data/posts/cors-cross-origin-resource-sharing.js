@@ -7,6 +7,7 @@ export default {
   "excerpt": "CORS is one of the most common things frontend developers run into when a website tries to call an API on another origin. It feels annoying at first, but once you understand origins, browser security...",
   "publishedDate": "Feb 15, 2026",
   "publishedAt": "2026-02-15",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/cors.webp",

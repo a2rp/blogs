@@ -7,6 +7,7 @@ export default {
   "excerpt": "Memory is one of the most important parts of programming, but beginners often hear \"stack\" and \"heap\" as if they are magical secret caves. They are not. They are two different ways programs use RAM...",
   "publishedDate": "Oct 26, 2025",
   "publishedAt": "2025-10-26",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/stack-heap.webp",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "Platform independence means software can run on multiple platforms with little or no change. In simple words, the same logic should work on different systems instead of being locked to only one machine, one operating system, or one runtime environment.",
   "publishedDate": "June 8, 2013",
   "publishedAt": "2013-06-08",
+  "updatedAt": "2013-06-08T10:45:29.496+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/what-is-the-meaning-of-platform-independence.jpg",

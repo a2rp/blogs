@@ -7,6 +7,7 @@ export default {
   "excerpt": "A virtual machine is like creating a computer inside your computer. It lets one physical machine run another operating system in an isolated virtual environment. This is one of the most useful ideas...",
   "publishedDate": "Mar 16, 2025",
   "publishedAt": "2025-03-16",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/virtual-machines.webp",

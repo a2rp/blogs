@@ -7,6 +7,7 @@ export default {
   "excerpt": "Electricity is one of the most important ideas in science and engineering. It explains how charge behaves, how current flows, why voltage matters, why resistance slows current, and how electrical power does useful work in real devices.",
   "publishedDate": "August 20, 2012",
   "publishedAt": "2012-08-20",
+  "updatedAt": "2012-08-20T14:01:31.947+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/intro-to-electricity.jpg",

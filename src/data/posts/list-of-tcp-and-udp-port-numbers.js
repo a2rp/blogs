@@ -7,6 +7,7 @@ export default {
   "excerpt": "Port numbers are logical communication endpoints used by network protocols. They help a single device run many different network services at the same time. For example, one machine can serve a website, handle SSH logins, and talk to a database because each ser",
   "publishedDate": "October 3, 2012",
   "publishedAt": "2012-10-03",
+  "updatedAt": "2012-10-03T11:10:08.219+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/list-of-tcp-and-udp-port-numbers.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "When you open a secure website and see HTTPS, a lock icon, or a certificate warning, you are stepping into the world of SSL and TLS. Most people hear these terms but do not fully know what they do....",
   "publishedDate": "Dec 07, 2025",
   "publishedAt": "2025-12-07",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/ssl-tls.webp",

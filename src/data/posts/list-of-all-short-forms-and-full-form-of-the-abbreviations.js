@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a cleaned-up glossary of common abbreviations related to mobile technology, the web, computers, storage, and document formats. The original blog post was a quick list. This refactored version organizes the terms more clearly and corrects several i",
   "publishedDate": "October 8, 2012",
   "publishedAt": "2012-10-08",
+  "updatedAt": "2012-10-08T19:35:37.951+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/list-of-all-short-forms-and-full-form-of-the-abbreviations.jpg",

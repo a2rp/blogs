@@ -7,6 +7,7 @@ export default {
   "excerpt": "Macintosh, often called Mac , is Apple&#x27;s long-running family of personal computers. It became one of the most influential computer lines in personal computing history because it helped popularize the graphical user interface, mouse-based interaction, and ",
   "publishedDate": "May 30, 2012",
   "publishedAt": "2012-05-30",
+  "updatedAt": "2012-05-30T18:28:03.024+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/macintosh.jpg",

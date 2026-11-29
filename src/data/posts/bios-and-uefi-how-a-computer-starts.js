@@ -7,6 +7,7 @@ export default {
   "excerpt": "Before Windows, Linux, or any operating system appears on the screen, your computer first runs a low level startup system stored on the motherboard. Older systems use BIOS. Most modern systems use...",
   "publishedDate": "Jan 05, 2025",
   "publishedAt": "2025-01-05",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/bios-uefi.webp",

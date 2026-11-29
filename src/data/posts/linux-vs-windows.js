@@ -7,6 +7,7 @@ export default {
   "excerpt": "Linux and Windows are both operating systems, but they are built around very different ideas. Linux is known for being open, flexible, and highly customizable. Windows is known for broad consumer adoption, commercial software support, and a more controlled eco",
   "publishedDate": "May 30, 2012",
   "publishedAt": "2012-05-30",
+  "updatedAt": "2012-05-30T17:12:28.687+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/linux-vs-windows.jpg",

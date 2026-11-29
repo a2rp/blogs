@@ -7,6 +7,7 @@ export default {
   "excerpt": "A programming language is a formal way of writing instructions for a computer. Different programming languages exist because software problems are different, and no single language is perfect for every kind of task.",
   "publishedDate": "August 18, 2012",
   "publishedAt": "2012-08-18",
+  "updatedAt": "2012-08-18T15:02:44.717+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/programming-languages.jpg",

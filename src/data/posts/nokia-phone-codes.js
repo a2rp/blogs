@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a cleaned-up version of an old Nokia phone codes note. These codes were commonly shared during the era of classic Nokia phones, but support depended heavily on the phone model, carrier, firmware version, and region.",
   "publishedDate": "Date not recorded",
   "publishedAt": null,
+  "updatedAt": "2012-08-14T12:54:18.942+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/nokia-phone-codes.jpg",

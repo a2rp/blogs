@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a refactored version of the old archive post. Instead of a plain block of command notes, the content is reorganized into searchable reference cards so commands, syntax, and options are easier to scan and revise.",
   "publishedDate": "July 21, 2012",
   "publishedAt": "2012-07-21",
+  "updatedAt": "2012-07-21T01:39:24.613+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/quick-reference-linux-commands.jpg",

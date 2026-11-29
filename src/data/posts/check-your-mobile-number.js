@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive post was originally a quick image-based cheat sheet showing USSD codes for checking your own mobile number across several telecom operators. This refactored version preserves that old reference in a cleaner, readable layout.",
   "publishedDate": "July 16, 2012",
   "publishedAt": "2012-07-16",
+  "updatedAt": "2012-07-16T02:57:34.938+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/check-your-mobile-number.jpg",

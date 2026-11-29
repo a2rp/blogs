@@ -7,6 +7,7 @@ export default {
   "excerpt": "This note is about a simple but powerful idea: before asking for success, status, recognition, or a dream position, first become worthy of them through the quality of your work.",
   "publishedDate": "May 30, 2012",
   "publishedAt": "2012-05-30",
+  "updatedAt": "2012-05-30T12:55:58.654+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/deserve-before-you-desire.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "These functions belong to the C-style formatted output family. They take a format string plus extra values, convert those values into text, and then send the result to different destinations such as the console, a file, or a memory buffer.",
   "publishedDate": "August 20, 2012",
   "publishedAt": "2012-08-20",
+  "updatedAt": "2012-08-20T03:49:52.403+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/std-printf-std-fprintf-std-sprintf-std-snprintf.jpg",

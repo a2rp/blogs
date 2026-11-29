@@ -7,6 +7,7 @@ export default {
   "excerpt": "A race condition is one of the most important bug patterns in programming. It happens when the correctness of a program depends on timing or order in a way you did not safely control. The result is...",
   "publishedDate": "Oct 12, 2025",
   "publishedAt": "2025-10-12",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/race-conditions.webp",

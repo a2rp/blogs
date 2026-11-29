@@ -7,6 +7,7 @@ export default {
   "excerpt": "Microsoft PowerToys are extra utilities released by Microsoft for Windows users who want more control, customization, and convenience than the default operating system normally provides. They were usually aimed at power users, tinkerers, and developers rather ",
   "publishedDate": "August 18, 2012",
   "publishedAt": "2012-08-18",
+  "updatedAt": "2012-08-18T04:46:49.367+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/microsoft-power-toys.jpg",

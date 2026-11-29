@@ -7,6 +7,7 @@ export default {
   "excerpt": "When you write a program, the processor cannot directly understand your nicely written source code. Computers finally run machine level instructions, so your code has to travel through one or more...",
   "publishedDate": "Jan 18, 2026",
   "publishedAt": "2026-01-18",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/source-to-machine-code.webp",

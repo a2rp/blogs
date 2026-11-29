@@ -7,6 +7,7 @@ export default {
   "excerpt": "Assembly language is one of the lowest-level ways to program a computer. It lets a programmer work very close to the CPU by writing instructions that map directly to machine-level operations. It is harder than high-level programming, but it gives deep insight ",
   "publishedDate": "August 20, 2012",
   "publishedAt": "2012-08-20",
+  "updatedAt": "2012-08-20T13:47:13.534+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/intro-to-assembly-language-programming.jpg",

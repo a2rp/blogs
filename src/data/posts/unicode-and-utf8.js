@@ -7,6 +7,7 @@ export default {
   "excerpt": "Letters look simple when humans read them, but computers cannot store text as visible letters directly. They need numbers, rules and consistent encoding systems. Unicode and UTF-8 are the main reason...",
   "publishedDate": "Jun 08, 2025",
   "publishedAt": "2025-06-08",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/unicode.webp",

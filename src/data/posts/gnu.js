@@ -7,6 +7,7 @@ export default {
   "excerpt": "GNU is a free software operating system project created to build a complete Unix-compatible system made entirely from free software. It is one of the most important foundations behind modern free and open source computing.",
   "publishedDate": "May 30, 2012",
   "publishedAt": "2012-05-30",
+  "updatedAt": "2012-05-30T17:20:17.405+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/gnu.jpg",

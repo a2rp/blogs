@@ -7,6 +7,7 @@ export default {
   "excerpt": "Whenever a browser, app, or computer requests something from a web server through HTTP, the server responds with a status code. This code tells us what happened to the request. A normal successful page usually returns 200 OK , while a missing page commonly ret",
   "publishedDate": "July 31, 2012",
   "publishedAt": "2012-07-31",
+  "updatedAt": "2012-07-31T18:14:58.973+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/http-status-code.jpg",

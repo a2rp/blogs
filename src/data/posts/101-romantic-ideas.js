@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a cleaned-up archive version of an old blog post that collected playful, thoughtful, dramatic, cheesy, sweet, and sometimes gloriously over-the-top romantic ideas. The original spirit is kept, but the layout is now easier to browse and search.",
   "publishedDate": "July 21, 2012",
   "publishedAt": "2012-07-21",
+  "updatedAt": "2012-07-21T02:16:46.179+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/101-romantic-ideas.jpg",

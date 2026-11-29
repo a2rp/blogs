@@ -7,6 +7,7 @@ export default {
   "excerpt": "Continents are the large land divisions of Earth used in geography to organize the planet into major regions. In the most commonly taught model, there are 7 continents: Asia, Africa, North America, South America, Europe, Australia, and Antarctica.",
   "publishedDate": "August 14, 2012",
   "publishedAt": "2012-08-14",
+  "updatedAt": "2012-08-14T11:59:08.033+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/world-continents.jpg",

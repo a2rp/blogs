@@ -7,6 +7,7 @@ export default {
   "excerpt": "System Restore is a Windows feature that lets you return your computer to an earlier working state. It can undo changes caused by problematic software installations, drivers or system updates without...",
   "publishedDate": "Jul 20, 2025",
   "publishedAt": "2025-07-20",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/system-restore.webp",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "Modern software almost never works in isolation. Apps, websites, servers, databases, payment systems, maps, weather services and mobile clients constantly exchange data. APIs are the rules and...",
   "publishedDate": "May 25, 2025",
   "publishedAt": "2025-05-25",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/apis.webp",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "This old archive note explains a very simple way to create a small icon by using Microsoft Paint, zooming into a tiny pixel canvas, and drawing the design manually. The method is basic, but it is actually a fun way to understand how pixel icons work.",
   "publishedDate": "July 20, 2012",
   "publishedAt": "2012-07-20",
+  "updatedAt": "2012-07-20T20:20:23.797+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/create-your-own-icons.jpg",

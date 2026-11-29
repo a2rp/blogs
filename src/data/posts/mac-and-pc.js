@@ -7,6 +7,7 @@ export default {
   "excerpt": "The old Mac vs PC debate has always attracted strong opinions, but the useful question is not \"which side wins?\" The useful question is \"which kind of computer fits the user, the workflow, and the budget better?\"",
   "publishedDate": "May 30, 2012",
   "publishedAt": "2012-05-30",
+  "updatedAt": "2012-05-30T17:31:08.242+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/mac-and-pc.jpg",

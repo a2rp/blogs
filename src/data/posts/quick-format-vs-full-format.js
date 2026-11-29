@@ -7,6 +7,7 @@ export default {
   "excerpt": "Formatting a drive sounds simple, but many beginners do not know what the computer is actually doing behind the scenes. Quick format and full format are not identical. They both prepare storage for...",
   "publishedDate": "Apr 13, 2025",
   "publishedAt": "2025-04-13",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/quick-format.webp",

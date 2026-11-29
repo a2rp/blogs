@@ -7,6 +7,7 @@ export default {
   "excerpt": "Every time you type a website name into a browser, a quiet background system helps your computer figure out where that website actually lives. That system is DNS. Without it, the web would be much...",
   "publishedDate": "Apr 27, 2025",
   "publishedAt": "2025-04-27",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/dns.webp",

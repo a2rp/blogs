@@ -7,6 +7,7 @@ export default {
   "excerpt": "Keyboard shortcuts make working in Windows faster, cleaner, and less annoying than constantly reaching for the mouse. This refactored page turns the original quick note into a clearer reference guide for everyday use.",
   "publishedDate": "July 20, 2012",
   "publishedAt": "2012-07-20",
+  "updatedAt": "2012-07-20T20:22:05.875+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/windows-shortcut-keys.jpg",

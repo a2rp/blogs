@@ -7,6 +7,7 @@ export default {
   "excerpt": "Resource Hacker is a Windows resource editing tool that can inspect and modify resources inside files such as EXE, DLL, and CPL. This refactored version turns the old post into a cleaner guide for understanding what the tool does, how its resource system is or",
   "publishedDate": "July 18, 2012",
   "publishedAt": "2012-07-18",
+  "updatedAt": "2012-07-18T20:09:12.304+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/all-about-resource-hacker-in-a-brief-tutorial.jpg",

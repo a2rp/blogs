@@ -7,6 +7,7 @@ export default {
   "excerpt": "Binary is the number system computers use internally to store and process data. It uses only two digits, 0 and 1 , because digital electronics naturally work with two states such as on and off, high and low, or charged and uncharged.",
   "publishedDate": "August 20, 2012",
   "publishedAt": "2012-08-20",
+  "updatedAt": "2012-08-20T14:05:53.819+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/intro-to-binary-numbers.jpg",

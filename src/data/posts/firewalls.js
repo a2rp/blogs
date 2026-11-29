@@ -7,6 +7,7 @@ export default {
   "excerpt": "A firewall is one of the most important security concepts in networking. It acts like a checkpoint that examines network traffic and applies rules to decide what should pass and what should be...",
   "publishedDate": "Nov 23, 2025",
   "publishedAt": "2025-11-23",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/firewalls.webp",

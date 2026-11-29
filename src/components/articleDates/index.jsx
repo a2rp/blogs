@@ -11,7 +11,8 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 
 const formatDate = (date) => {
     if (!date) return "Date not recorded";
-    const parsedDate = new Date(`${date}T00:00:00Z`);
+    const dateOnly = date.slice(0, 10);
+    const parsedDate = new Date(`${dateOnly}T00:00:00Z`);
     return Number.isNaN(parsedDate.getTime()) ? date : dateFormatter.format(parsedDate);
 };
 
@@ -48,10 +49,10 @@ const ArticleDates = ({ slug }) => {
         const createdDate = article?.publishedDate && article.publishedDate !== "Date not recorded"
             ? article.publishedDate
             : formatDate(article?.publishedAt);
-        const updatedDate = formatDate(article?.updatedAt || article?.publishedAt);
+        const updatedDate = formatDate(article?.updatedAt);
         dates.append(
             createDateItem("Published", createdDate, article?.publishedAt),
-            createDateItem("Updated", updatedDate, article?.updatedAt || article?.publishedAt),
+            createDateItem("Updated", updatedDate, article?.updatedAt),
         );
 
         return () => dates.remove();

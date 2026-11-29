@@ -7,6 +7,7 @@ export default {
   "excerpt": "A .cda file is commonly seen when you open an audio CD on a computer, but it is not the real music file itself. It is more like a track reference used by the system to represent a song on the CD. The actual audio data lives on the CD in standard CD audio form,",
   "publishedDate": "July 29, 2012",
   "publishedAt": "2012-07-29",
+  "updatedAt": "2012-07-31T18:18:44.820+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/what-is-cda-file.jpg",

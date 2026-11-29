@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive note is about Shakuntala Devi , the legendary Indian mathematical prodigy who became famous around the world for her extraordinary mental calculation ability. She is widely remembered by the title &#x27;Human Computer&#x27; .",
   "publishedDate": "January 20, 2013",
   "publishedAt": "2013-01-20",
+  "updatedAt": "2013-01-20T11:44:55.030+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/mother-of-computer.jpg",

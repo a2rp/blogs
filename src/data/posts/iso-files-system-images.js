@@ -7,6 +7,7 @@ export default {
   "excerpt": "If you have ever downloaded Windows, Linux, a recovery tool or a bootable utility, you have probably seen an ISO file. It is one of the most important file formats in the world of operating systems,...",
   "publishedDate": "Mar 30, 2025",
   "publishedAt": "2025-03-30",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/iso-files.webp",

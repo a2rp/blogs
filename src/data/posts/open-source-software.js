@@ -7,6 +7,7 @@ export default {
   "excerpt": "Open source software is one of the most important ideas in modern technology. It allows people to inspect source code, learn from it, improve it and build on top of shared work. Once you understand...",
   "publishedDate": "Jun 22, 2025",
   "publishedAt": "2025-06-22",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/open-source.webp",

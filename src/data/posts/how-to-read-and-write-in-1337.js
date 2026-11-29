@@ -7,6 +7,7 @@ export default {
   "excerpt": "1337, also called leet or leetspeak, is an internet writing style where letters are replaced with numbers, symbols, altered spellings, slang, and playful formatting. It began as a coded or insider style of writing and later became part of gaming, chat culture,",
   "publishedDate": "July 18, 2012",
   "publishedAt": "2012-07-18",
+  "updatedAt": "2012-07-18T19:16:34.703+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/how-to-read-and-write-in-1337.jpg",

@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive post originally had only a title and almost no explanation. In this refactored version, the topic is turned into a cleaner reference note about why VLC became such a popular and practical media player.",
   "publishedDate": "July 18, 2012",
   "publishedAt": "2012-07-18",
+  "updatedAt": "2012-07-18T18:18:59.019+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/awesome-vlc-media-player.jpg",

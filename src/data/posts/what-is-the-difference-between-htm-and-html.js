@@ -7,6 +7,7 @@ export default {
   "excerpt": "In practical use, .htm and .html are both used for HTML webpages. They usually serve the same purpose and can contain the same markup. The main difference is historical: one is a shorter extension, and the other is the full form.",
   "publishedDate": "January 21, 2013",
   "publishedAt": "2013-01-21",
+  "updatedAt": "2013-01-21T10:06:08.175+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/what-is-the-difference-between-htm-and-html.jpg",

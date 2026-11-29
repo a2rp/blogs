@@ -7,6 +7,7 @@ export default {
   "excerpt": "This page is a cleaned-up version of an old blog post that was originally created as a simple contact form. The idea behind it was personal and direct: stay connected. In this refactored archive, that same intention is preserved in a more usable and modern for",
   "publishedDate": "August 30, 2012",
   "publishedAt": "2012-08-30",
+  "updatedAt": "2012-08-30T00:16:10.198+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/be-in-contact-till-i-die.jpg",

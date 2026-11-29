@@ -7,6 +7,7 @@ export default {
   "excerpt": "This archive note explains an old Windows XP customization trick where the Start button text could be changed by editing system resources and updating a registry value. It was an interesting customization experiment from the Windows XP era, but it also came wi",
   "publishedDate": "July 19, 2012",
   "publishedAt": "2012-07-19",
+  "updatedAt": "2012-07-19T19:04:14.590+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/change-your-start-button.jpg",

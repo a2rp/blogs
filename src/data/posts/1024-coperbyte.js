@@ -7,6 +7,7 @@ export default {
   "excerpt": "This topic started as a short post around \"1024 coperbyte\", but the actually useful part is understanding how digital storage units grow from bits and bytes into larger units like kilobytes, megabytes, gigabytes, and beyond.",
   "publishedDate": "January 20, 2013",
   "publishedAt": "2013-01-20",
+  "updatedAt": "2013-01-20T11:40:14.938+05:30",
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/1024-coperbyte.jpg",

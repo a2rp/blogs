@@ -7,6 +7,7 @@ export default {
   "excerpt": "Computers do not understand human style source code directly. They understand machine instructions. That is why compilers, interpreters and assemblers exist. These tools act like translators between...",
   "publishedDate": "Feb 02, 2025",
   "publishedAt": "2025-02-02",
+  "updatedAt": null,
   "publishedTime": null,
   "timeZone": null,
   "heroImage": "images/blog-heroes/compiler.webp",
