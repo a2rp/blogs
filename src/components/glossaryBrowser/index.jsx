@@ -1,7 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import styles from "./styles.module.css";
 
-const PAGE_SIZE_OPTIONS = [24, 48, 96];
+const PAGE_SIZE_OPTIONS = [10, 25, 50, 100];
+const DEFAULT_PAGE_SIZE = 25;
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 const getPageTokens = (currentPage, pageCount) => {
@@ -27,10 +29,24 @@ const SearchIcon = () => (
 );
 
 const GlossaryBrowser = ({ words }) => {
-    const [query, setQuery] = useState("");
-    const [activeLetter, setActiveLetter] = useState("All");
-    const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState(PAGE_SIZE_OPTIONS[0]);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const query = searchParams.get("q") ?? "";
+    const requestedLetter = (searchParams.get("letter") ?? "All").toUpperCase();
+    const activeLetter = requestedLetter === "ALL" ? "All" : ALPHABET.includes(requestedLetter) ? requestedLetter : "All";
+    const requestedPage = Math.max(1, Number.parseInt(searchParams.get("page") ?? "1", 10) || 1);
+    const requestedPageSize = Number.parseInt(searchParams.get("perPage") ?? String(DEFAULT_PAGE_SIZE), 10);
+    const pageSize = PAGE_SIZE_OPTIONS.includes(requestedPageSize) ? requestedPageSize : DEFAULT_PAGE_SIZE;
+
+    const updateUrl = (updates, options) => {
+        setSearchParams((currentParams) => {
+            const nextParams = new URLSearchParams(currentParams);
+            Object.entries(updates).forEach(([key, value]) => {
+                if (value === null || value === "") nextParams.delete(key);
+                else nextParams.set(key, String(value));
+            });
+            return nextParams;
+        }, options);
+    };
 
     const availableLetters = useMemo(
         () => new Set(words.map(({ word }) => word.charAt(0).toUpperCase())),
@@ -47,8 +63,8 @@ const GlossaryBrowser = ({ words }) => {
         });
     }, [activeLetter, query, words]);
 
-    const pageCount = Math.ceil(filteredWords.length / pageSize);
-    const currentPage = Math.min(page, Math.max(pageCount, 1));
+    const pageCount = Math.max(1, Math.ceil(filteredWords.length / pageSize));
+    const currentPage = Math.min(requestedPage, pageCount);
     const visibleWords = filteredWords.slice((currentPage - 1) * pageSize, currentPage * pageSize);
     const firstVisible = filteredWords.length ? (currentPage - 1) * pageSize + 1 : 0;
     const lastVisible = Math.min(currentPage * pageSize, filteredWords.length);
@@ -58,25 +74,38 @@ const GlossaryBrowser = ({ words }) => {
         return groups;
     }, new Map());
 
+    useEffect(() => {
+        const urlPage = searchParams.get("page");
+        const normalizedPage = currentPage > 1 ? String(currentPage) : null;
+        const urlPageSize = searchParams.get("perPage");
+        const normalizedPageSize = pageSize !== DEFAULT_PAGE_SIZE ? String(pageSize) : null;
+        if (urlPage === normalizedPage && urlPageSize === normalizedPageSize) return;
+
+        setSearchParams((currentParams) => {
+            const nextParams = new URLSearchParams(currentParams);
+            if (normalizedPage) nextParams.set("page", normalizedPage);
+            else nextParams.delete("page");
+            if (normalizedPageSize) nextParams.set("perPage", normalizedPageSize);
+            else nextParams.delete("perPage");
+            return nextParams;
+        }, { replace: true });
+    }, [currentPage, pageSize, searchParams, setSearchParams]);
+
     const resetFilters = () => {
-        setQuery("");
-        setActiveLetter("All");
-        setPage(1);
+        updateUrl({ q: null, letter: null, page: null, perPage: null }, { replace: true });
     };
 
     const updateSearch = (event) => {
-        setQuery(event.target.value);
-        setPage(1);
+        updateUrl({ q: event.target.value, page: null }, { replace: true });
     };
 
     const selectLetter = (letter) => {
-        setActiveLetter(letter);
-        setPage(1);
+        updateUrl({ letter: letter === "All" ? null : letter, page: null });
     };
 
     const changePageSize = (event) => {
-        setPageSize(Number(event.target.value));
-        setPage(1);
+        const size = Number(event.target.value);
+        updateUrl({ perPage: size === DEFAULT_PAGE_SIZE ? null : size, page: null });
     };
 
     return (
@@ -178,7 +207,7 @@ const GlossaryBrowser = ({ words }) => {
 
                 {pageCount > 1 && (
                     <nav className={styles.pagination} aria-label="Glossary pages">
-                        <button type="button" onClick={() => setPage(currentPage - 1)} disabled={currentPage === 1}>
+                        <button type="button" onClick={() => updateUrl({ page: currentPage - 1 <= 1 ? null : currentPage - 1 })} disabled={currentPage === 1}>
                             Previous
                         </button>
                         <div className={styles.pageNumbers}>
@@ -190,14 +219,14 @@ const GlossaryBrowser = ({ words }) => {
                                         className={token === currentPage ? styles.active : ""}
                                         aria-current={token === currentPage ? "page" : undefined}
                                         aria-label={`Page ${token}`}
-                                        onClick={() => setPage(token)}
+                                        onClick={() => updateUrl({ page: token === 1 ? null : token })}
                                     >
                                         {token}
                                     </button>
                                 ) : <span key={token} className={styles.ellipsis} aria-hidden="true">…</span>
                             ))}
                         </div>
-                        <button type="button" onClick={() => setPage(currentPage + 1)} disabled={currentPage === pageCount}>
+                        <button type="button" onClick={() => updateUrl({ page: currentPage + 1 })} disabled={currentPage === pageCount}>
                             Next
                         </button>
                     </nav>
