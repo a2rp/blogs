@@ -5,7 +5,7 @@ import "../archiveStyles.css";
 
 const IDEAS_PER_PAGE = 12;
 const IDEAS_MARKER = "<!--ROMANTIC_IDEAS_PAGINATION-->";
-const INPUT_MARKER = "<!--ROMANTIC_IDEAS_SEARCH_INPUT-->";
+const SEARCH_BOX_MARKER = "<!--ROMANTIC_IDEAS_SEARCH_BOX-->";
 const COUNT_MARKER = "<!--ROMANTIC_IDEAS_SEARCH_COUNT-->";
 
 const getVisiblePages = (pageCount, currentPage) => {
@@ -39,10 +39,10 @@ const prepareArticle = (articleHtml) => {
     const [beforeIdeas, afterIdeas] = ideasCopy.innerHTML.split(IDEAS_MARKER);
 
     const searchCopy = searchSection.cloneNode(true);
-    searchCopy.querySelector(".searchBox input").replaceWith(document.createComment("ROMANTIC_IDEAS_SEARCH_INPUT"));
+    searchCopy.querySelector(".searchBox").replaceWith(document.createComment("ROMANTIC_IDEAS_SEARCH_BOX"));
     searchCopy.querySelector(".helperText")?.replaceWith(document.createComment("ROMANTIC_IDEAS_SEARCH_COUNT"));
-    const [beforeInput, afterInput] = searchCopy.innerHTML.split(INPUT_MARKER);
-    const [afterCountStart, afterCount] = afterInput.split(COUNT_MARKER);
+    const [beforeSearchBox, afterSearchBox] = searchCopy.innerHTML.split(SEARCH_BOX_MARKER);
+    const [afterSearchBoxStart, afterCount] = afterSearchBox.split(COUNT_MARKER);
 
     return {
         className: topicWrapper.className,
@@ -54,8 +54,8 @@ const prepareArticle = (articleHtml) => {
             html: section === ideaSection || section === searchSection ? null : section.innerHTML,
             beforeIdeas: section === ideaSection ? beforeIdeas : null,
             afterIdeas: section === ideaSection ? afterIdeas : null,
-            beforeInput: section === searchSection ? beforeInput : null,
-            afterInput: section === searchSection ? afterCountStart : null,
+            beforeSearchBox: section === searchSection ? beforeSearchBox : null,
+            afterSearchBox: section === searchSection ? afterSearchBoxStart : null,
             afterCount: section === searchSection ? afterCount : null,
         })),
     };
@@ -120,9 +120,9 @@ const ArchivedArticle = () => {
                     <section className={section.className} key={`${section.className}-${index}`}>
                         {section.isSearch ? (
                             <>
-                                <div dangerouslySetInnerHTML={{ __html: section.beforeInput }} />
+                                <div dangerouslySetInnerHTML={{ __html: section.beforeSearchBox }} />
                                 <div className="searchBox">
-                                    <svg className="searchIcon" stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+                                    <svg className="searchIcon" width="1em" height="1em" stroke="currentColor" fill="none" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
                                     <input
                                         type="search"
                                         placeholder="Search by number, title, or keyword..."
@@ -134,7 +134,7 @@ const ArchivedArticle = () => {
                                         }}
                                     />
                                 </div>
-                                <div dangerouslySetInnerHTML={{ __html: section.afterInput }} />
+                                <div dangerouslySetInnerHTML={{ __html: section.afterSearchBox }} />
                                 <p className="helperText" aria-live="polite">
                                     {filteredIdeas.length === 0 ? "No ideas match your search" : `Showing ${filteredIdeas.length} of ${article.ideas.length} ideas`}
                                 </p>
