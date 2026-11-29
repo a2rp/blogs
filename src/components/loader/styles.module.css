@@ -3,10 +3,7 @@
     min-height: clamp(18rem, 48vh, 32rem);
     place-content: center;
     justify-items: center;
-    gap: .9rem;
     padding: 2rem;
-    color: var(--color-text-muted);
-    text-align: center;
 }
 
 .spinner {
@@ -17,12 +14,6 @@
     border-right-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
     border-radius: 50%;
     animation: spin .8s linear infinite;
-}
-
-.message {
-    font-size: .9rem;
-    font-weight: 650;
-    letter-spacing: .015em;
 }
 
 @keyframes spin {
