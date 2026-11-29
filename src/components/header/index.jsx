@@ -151,7 +151,7 @@ const Header = () => {
                     </label>
 
                     <ul className={styles.articleLinks}>
-                        {visibleBlogs.map(({ slug, title, publishedDate }) => (
+                        {visibleBlogs.map(({ slug, title, publishedDate, heroImage, heroImageAlt }) => (
                             <li key={slug}>
                                 <NavLink
                                     to={`/blog/${slug}`}
@@ -160,8 +160,19 @@ const Header = () => {
                                     }
                                     onClick={closeMenu}
                                 >
-                                    <span>{title}</span>
-                                    <time>{publishedDate}</time>
+                                    {heroImage && (
+                                        <img
+                                            className={styles.articleImage}
+                                            src={`${import.meta.env.BASE_URL}${heroImage.replace(/^\/+/, "")}`}
+                                            alt={heroImageAlt || ""}
+                                            loading="lazy"
+                                            decoding="async"
+                                        />
+                                    )}
+                                    <span className={styles.articleMeta}>
+                                        <span className={styles.articleTitle}>{title}</span>
+                                        <time>{publishedDate}</time>
+                                    </span>
                                 </NavLink>
                             </li>
                         ))}

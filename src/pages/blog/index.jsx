@@ -1,5 +1,6 @@
 import { lazy } from "react";
 import { useParams } from "react-router-dom";
+import BlogPagination from "../../components/blogPagination/index.jsx";
 import NotFound from "../notFound/index.jsx";
 
 // Vite turns each blog folder into a lazy importer keyed by its folder name.
@@ -19,7 +20,12 @@ const Blog = () => {
         return <NotFound />;
     }
 
-    return <BlogPage />;
+    return (
+        <>
+            <BlogPage />
+            <BlogPagination slug={slug} />
+        </>
+    );
 };
 
 export default Blog;

@@ -1,0 +1,117 @@
+.pagination {
+    display: grid;
+    width: min(100% - 2rem, 76rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 auto clamp(3rem, 7vw, 6rem);
+}
+
+.control {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 8rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: .55rem;
+    padding: 1.25rem 1.4rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.control::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--color-primary), #a855f7);
+    content: "";
+    opacity: .75;
+}
+
+.next {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.next::before {
+    inset: 0 0 0 auto;
+}
+
+.direction {
+    color: var(--color-primary);
+    font-size: .8rem;
+    font-weight: 750;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+}
+
+.title {
+    display: -webkit-box;
+    max-width: 44ch;
+    overflow: hidden;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 720;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.date {
+    color: var(--color-text-muted);
+    font-size: .8rem;
+}
+
+.disabled {
+    border-style: dashed;
+    background: color-mix(in srgb, var(--color-surface) 56%, transparent);
+    color: var(--color-text-muted);
+    opacity: .7;
+}
+
+.disabled .direction {
+    color: var(--color-text-muted);
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+    .control:not(.disabled):hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--color-primary) 52%, var(--color-border));
+        background: color-mix(in srgb, var(--color-surface) 96%, var(--color-primary));
+        box-shadow: 0 1rem 2.5rem var(--color-shadow);
+    }
+}
+
+@media (max-width: 640px) {
+    .pagination {
+        width: min(100% - 1.25rem, 76rem);
+        gap: .65rem;
+    }
+
+    .control {
+        min-height: 7rem;
+        gap: .4rem;
+        padding: 1rem .85rem;
+        border-radius: .8rem;
+    }
+
+    .direction {
+        font-size: .68rem;
+        letter-spacing: .025em;
+    }
+
+    .title {
+        font-size: .92rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .control {
+        transition: none;
+    }
+}
