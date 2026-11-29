@@ -1,1 +1,0 @@
-import{t as e}from"./ssl-vs-tls-BNUuHTpK.js";import{t}from"./styles.module-Bjds1NPz.js";import{n}from"./index-Y8P6D4cd.js";var r=n(),i=()=>{let n=e.contentHtml.replaceAll(`{{BASE_URL}}`,`/blogs/`);return(0,r.jsx)(`article`,{className:t.page,"aria-label":e.title,dangerouslySetInnerHTML:{__html:n}})};export{i as default};
