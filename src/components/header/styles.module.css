@@ -191,15 +191,6 @@
         }
     }
 
-    .articlesHeading {
-        margin: 1.4rem 0 .65rem;
-        color: var(--color-text-muted);
-        font-size: .75rem;
-        font-weight: 700;
-        letter-spacing: .1em;
-        text-transform: uppercase;
-    }
-
     .searchLabel input {
         width: 100%;
         min-height: 2.75rem;

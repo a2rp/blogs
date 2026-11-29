@@ -158,7 +158,6 @@ const Header = () => {
                 inert={!isMenuOpen}
             >
                 <nav className={styles.navigation}>
-                    <div className={styles.articlesHeading}>Articles</div>
                     <label className={styles.searchLabel}>
                         <span className={styles.visuallyHidden}>Filter articles</span>
                         <input
