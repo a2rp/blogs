@@ -12,5 +12,12 @@
         min-height: 100vh;
         min-height: 100svh;
         padding-top: 4.5rem;
+        background-color: var(--color-background);
+        background-image:
+            radial-gradient(ellipse 58rem 43rem at 0% 0%, color-mix(in srgb, #2563eb 34%, transparent), transparent 72%),
+            radial-gradient(ellipse 54rem 42rem at 100% 12%, color-mix(in srgb, #c026d3 25%, transparent), transparent 72%),
+            radial-gradient(ellipse 56rem 46rem at 48% 48%, color-mix(in srgb, #7c3aed 17%, transparent), transparent 74%),
+            radial-gradient(ellipse 52rem 40rem at 92% 100%, color-mix(in srgb, #0891b2 24%, transparent), transparent 70%),
+            linear-gradient(145deg, color-mix(in srgb, var(--color-surface) 36%, var(--color-background)), var(--color-background) 48rem);
     }
 }

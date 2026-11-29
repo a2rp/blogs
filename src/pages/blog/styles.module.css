@@ -22,8 +22,8 @@
 .page :global(h2) { margin: 0; font-size: clamp(1.55rem, 3vw, 2.25rem); letter-spacing: -.025em; }
 .page :global(h3) { margin: 0 0 .65rem; font-size: clamp(1.08rem, 2vw, 1.35rem); }
 .page :global(p) { margin: 0 0 1rem; color: var(--article-muted); line-height: 1.8; }
-.page :global(a) { color: var(--color-primary); text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .2em; }
-.page :global(a:hover) { color: var(--color-text); }
+.page :global(a) { color: var(--color-primary); text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .2em; transition: color .18s ease, text-decoration-color .18s ease; }
+.page :global(a:hover) { color: var(--color-text); text-decoration-thickness: .12em; }
 .page :global(:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 
 /* Article header: the hero image sits behind the title and gets a readable overlay. */
@@ -86,6 +86,55 @@
     min-width: 0; padding: 1.2rem; border: 1px solid var(--article-border); border-radius: 1rem;
     background: var(--article-card); box-shadow: 0 .65rem 1.8rem var(--color-shadow);
 }
+.page :global(.partsGrid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    margin-block: 1.4rem;
+}
+.page :global(.partCard) {
+    position: relative;
+    min-width: 0;
+    min-height: 100%;
+    padding: 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--article-border);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 8%, var(--article-card)), var(--article-card) 62%);
+    box-shadow: 0 .65rem 1.8rem var(--color-shadow);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.page :global(.partCard)::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), #a855f7 55%, #22d3ee);
+    content: "";
+    opacity: .8;
+}
+.page :global(.partCard:hover) {
+    border-color: color-mix(in srgb, var(--color-primary) 48%, var(--article-border));
+    box-shadow: 0 1rem 2.4rem var(--color-shadow);
+}
+.page :global(.partIcon) {
+    display: grid;
+    width: 2.7rem;
+    height: 2.7rem;
+    margin-bottom: 1rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--article-border));
+    border-radius: .85rem;
+    background: color-mix(in srgb, var(--color-primary) 12%, var(--article-card-soft));
+    color: var(--color-primary);
+}
+.page :global(.partIcon svg) { display: block; width: 1.2rem; height: 1.2rem; }
+.page :global(.partCard h3) { margin: 0 0 .5rem; font-size: 1.08rem; }
+.page :global(.partCard p) { margin: 0; color: var(--article-muted); font-size: .94rem; line-height: 1.7; }
+.page :global(.heroQuickCard), .page :global(.analogyCard), .page :global(.featureCard), .page :global(.whyCard),
+.page :global(.mythCard), .page :global(.faqCard), .page :global(.termCard), .page :global(.exampleCard),
+.page :global(.flowCard), .page :global(.conceptCard), .page :global(.stepCard), .page :global(.comparisonCard) {
+    transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
 .page :global(.heroQuickCard) { display: flex; align-items: flex-start; gap: .85rem; border-color: rgb(255 255 255 / 15%); background: rgb(15 23 42 / 72%); backdrop-filter: blur(10px); }
 .page :global(.heroQuickCard strong), .page :global(.callout strong) { display: block; margin-bottom: .35rem; color: var(--color-text); }
 .page :global(.heroQuickCard strong) { color: #fff; }
@@ -125,6 +174,48 @@
 .page :global(.topicWrapper > section:last-child) { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--article-border); border-radius: 1rem; background: var(--article-card-soft); }
 .page :global(.topicWrapper > section:last-child h2) { margin-bottom: .8rem; }
 .page :global(.topicWrapper > section:last-child p:last-child) { margin-bottom: 0; }
+
+/* Small, consistent feedback for article cards, controls, and figures. */
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+    .page :global(.partCard:hover) { transform: translateY(-3px); }
+    .page :global(.heroQuickCard:hover), .page :global(.analogyCard:hover), .page :global(.featureCard:hover),
+    .page :global(.whyCard:hover), .page :global(.mythCard:hover), .page :global(.faqCard:hover),
+    .page :global(.termCard:hover), .page :global(.exampleCard:hover), .page :global(.flowCard:hover),
+    .page :global(.conceptCard:hover), .page :global(.stepCard:hover), .page :global(.comparisonCard:hover) {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--color-primary) 40%, var(--article-border));
+        box-shadow: 0 .9rem 2rem var(--color-shadow);
+    }
+    .page :global(.partIcon), .page :global(.quickIcon), .page :global(.sectionIcon),
+    .page :global(.calloutIcon), .page :global(.analogyIcon), .page :global(.featureIcon),
+    .page :global(.termIcon), .page :global(.whyIcon), .page :global(.flowIcon),
+    .page :global(.stepIcon), .page :global(.conceptIcon), .page :global(.exampleIcon) {
+        transition: transform .2s ease, background-color .2s ease, color .2s ease;
+    }
+    .page :global(.partCard:hover .partIcon), .page :global(.heroQuickCard:hover .quickIcon),
+    .page :global(.analogyCard:hover .analogyIcon), .page :global(.featureCard:hover .featureIcon),
+    .page :global(.whyCard:hover .whyIcon), .page :global(.termCard:hover .termIcon),
+    .page :global(.flowCard:hover .flowIcon), .page :global(.stepCard:hover .stepIcon),
+    .page :global(.conceptCard:hover .conceptIcon), .page :global(.exampleCard:hover .exampleIcon) {
+        transform: scale(1.06) rotate(-3deg);
+        background-color: color-mix(in srgb, var(--color-primary) 18%, var(--article-card-soft));
+    }
+    .page :global(.callout:hover) {
+        border-color: color-mix(in srgb, var(--color-primary) 52%, var(--article-border));
+        background-color: color-mix(in srgb, var(--color-primary) 11%, var(--article-card));
+    }
+    .page :global(figure.blogHeroImage img), .page :global(figure:not(.blogHeroImage) img) {
+        transition: transform .35s ease, filter .35s ease;
+    }
+    .page :global(figure.blogHeroImage:hover img), .page :global(figure:not(.blogHeroImage):hover img) {
+        transform: scale(1.025);
+        filter: saturate(1.06);
+    }
+    .page :global(button:not(:disabled)) { transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+    .page :global(button:not(:disabled):hover) { transform: translateY(-1px); filter: brightness(1.08); }
+    .page :global(tbody tr) { transition: background-color .18s ease; }
+    .page :global(tbody tr:hover td) { background-color: color-mix(in srgb, var(--color-primary) 7%, var(--article-card)); }
+}
 
 /* Lists, quotes, code and tables remain readable on either theme. */
 .page :global(ul), .page :global(ol) { margin-block: 1rem; padding-inline-start: 1.5rem; list-style: revert; }
