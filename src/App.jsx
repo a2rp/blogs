@@ -1,4 +1,5 @@
 import AppRoutes from "./AppRoutes.jsx";
+import Breadcrumbs from "./components/breadcrumbs/index.jsx";
 import Footer from "./components/footer/index.jsx";
 import Header from "./components/header/index.jsx";
 import ScrollToTop from "./components/scrollToTop/index.jsx";
@@ -11,6 +12,7 @@ const App = () => {
             <Header />
 
             <main className={styles.routeWrapper}>
+                <Breadcrumbs />
                 <AppRoutes />
             </main>
 
