@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
+import Loader from "./components/loader";
 
 const Home = lazy(() => import("./pages/home/index.jsx"));
 const About = lazy(() => import("./pages/about/index.jsx"));
@@ -9,7 +10,7 @@ const NotFound = lazy(() => import("./pages/notFound/index.jsx"));
 
 const AppRoutes = () => {
     return (
-        <Suspense fallback={<p role="status">Loading page...</p>}>
+        <Suspense fallback={<Loader />}>
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
