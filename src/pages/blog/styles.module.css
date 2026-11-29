@@ -650,7 +650,7 @@
     gap: 1rem;
     margin-block: 1.35rem;
 }
-.page :global(:where(.topicWrapper [class*="Card"])) {
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]))) {
     min-width: 0;
     padding: 1.2rem;
     border: 1px solid var(--article-border);
@@ -658,16 +658,28 @@
     background: linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 4%, var(--article-card)), var(--article-card) 58%);
     box-shadow: 0 .55rem 1.5rem var(--color-shadow);
 }
-.page :global(:where(.topicWrapper [class*="Card"] > :last-child)) { margin-bottom: 0; }
-.page :global(:where(.topicWrapper [class*="Card"] > [class*="Top"])) {
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]) > :last-child)) { margin-bottom: 0; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]) > [class*="top" i]:has(> [class*="icon" i] + :is(h2, h3, h4)))) {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: .8rem;
     margin-bottom: .65rem;
 }
-.page :global(:where(.topicWrapper [class*="Card"] > [class*="Top"] > h3)) { margin: 0; }
-.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3))) {
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]) > [class*="top" i] > :is(h2, h3, h4))) { margin: 0; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]) > [class*="head" i]:has(> [class*="icon" i] + :is(h2, h3, h4)))) {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin-bottom: .65rem;
+}
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]) > [class*="head" i] > :is(h2, h3, h4))) { margin: 0; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]) [class*="wrap" i]:has(> [class*="icon" i] + div:has(:is(h2, h3, h4))))) {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+}
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> [class*="icon" i]:first-child + h3, > svg:first-child + h3))) {
     display: grid;
     grid-template-columns: 2.65rem minmax(0, 1fr);
     align-content: start;
@@ -675,19 +687,41 @@
     column-gap: .85rem;
     row-gap: .65rem;
 }
-.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3) > [class*="Icon"])) {
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> [class*="icon" i]:first-child + h3) > [class*="icon" i])) {
     grid-column: 1;
     grid-row: 1;
     margin: 0;
 }
-.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3) > h3)) {
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> [class*="icon" i]:first-child + h3) > h3)) {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
     margin: 0;
 }
-.page :global(:where(.topicWrapper [class*="Card"]:has(> [class*="Icon"]:first-child + h3) > :not([class*="Icon"]):not(h3))) { grid-column: 1 / -1; }
-.page :global(:where(.topicWrapper [class*="Icon"])) {
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> [class*="icon" i]:first-child + h3) > :not([class*="icon" i]):not(h3))) { grid-column: 1 / -1; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> svg:first-child + h3) > svg)) { grid-column: 1; grid-row: 1; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> svg:first-child + h3) > h3)) { grid-column: 2; grid-row: 1; align-self: center; margin: 0; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> svg:first-child + h3) > :not(svg):not(h3))) { grid-column: 1 / -1; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> svg:first-child + h3) > svg)) {
+    width: 2.65rem;
+    height: 2.65rem;
+    padding: .68rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 18%, var(--article-border));
+    border-radius: .8rem;
+    background: color-mix(in srgb, var(--color-primary) 11%, var(--article-card-soft));
+    color: var(--color-primary);
+}
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> [class*="icon" i]:first-child + div))) {
+    display: grid;
+    grid-template-columns: 2.65rem minmax(0, 1fr);
+    align-content: start;
+    align-items: start;
+    column-gap: .85rem;
+    row-gap: .65rem;
+}
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> [class*="icon" i]:first-child + div) > [class*="icon" i])) { grid-column: 1; grid-row: 1; }
+.page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):has(> [class*="icon" i]:first-child + div) > div)) { grid-column: 2; grid-row: 1; }
+.page :global(:where(.topicWrapper [class*="icon" i])) {
     display: inline-grid;
     width: 2.65rem;
     height: 2.65rem;
@@ -698,13 +732,13 @@
     background: color-mix(in srgb, var(--color-primary) 11%, var(--article-card-soft));
     color: var(--color-primary);
 }
-.page :global(:where(.topicWrapper [class*="Icon"] svg)) { display: block; width: 1.15rem; height: 1.15rem; }
+.page :global(:where(.topicWrapper [class*="icon" i] svg)) { display: block; width: 1.15rem; height: 1.15rem; }
 
 @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
-    .page :global(:where(.topicWrapper [class*="Card"])) {
+    .page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]))) {
         transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
     }
-    .page :global(:where(.topicWrapper [class*="Card"]:hover)) {
+    .page :global(:where(.topicWrapper :is([class*="Card"], [class~="card" i]):hover)) {
         transform: translateY(-2px);
         border-color: color-mix(in srgb, var(--color-primary) 40%, var(--article-border));
         box-shadow: 0 .9rem 2rem var(--color-shadow);
