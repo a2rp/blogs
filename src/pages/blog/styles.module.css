@@ -62,6 +62,42 @@
     background: var(--color-primary-hover);
     color: var(--color-primary-hover-contrast);
 }
+.page :global(.articlePagination) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 1rem 2rem;
+    padding: 1rem;
+    border: 1px solid var(--article-border);
+    border-radius: 1rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 9%, var(--article-card)), var(--article-card));
+    box-shadow: 0 .6rem 1.5rem var(--color-shadow);
+}
+.page :global(.paginationSummary) { margin: 0; color: var(--article-muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.page :global(.paginationTools), .page :global(.paginationControls), .page :global(.paginationPages) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+}
+.page :global(.paginationControls) { gap: .35rem; }
+.page :global(.paginationControls button) { min-width: 2.5rem; min-height: 2.5rem; padding: .45rem .7rem; }
+.page :global(.paginationControls .paginationPrevious), .page :global(.paginationControls .paginationNext) { padding-inline: .8rem; }
+.page :global(.paginationSizeLabel) { display: inline-flex; align-items: center; gap: .55rem; color: var(--article-muted); font-size: .85rem; font-weight: 650; }
+.page :global(.paginationSize) {
+    min-height: 2.5rem;
+    padding: .4rem 2rem .4rem .7rem;
+    border: 1px solid var(--article-border);
+    border-radius: .7rem;
+    background: var(--article-card);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+.page :global(.paginationEllipsis) { padding-inline: .2rem; color: var(--article-muted); }
+.page :global(.paginationControls button:disabled) { opacity: .5; }
 
 /* Article header: the hero image sits behind the title and gets a readable overlay. */
 .page :global(.topicWrapper) { display: grid; gap: clamp(2rem, 5vw, 4rem); }
@@ -260,7 +296,8 @@
 .page :global(pre) { max-width: 100%; overflow-x: auto; padding: 1rem; border: 1px solid var(--article-border); border-radius: .75rem; background: var(--article-card-soft); color: var(--color-text); }
 .page :global(code) { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
 .page :global(:not(pre) > code) { padding: .12em .35em; border-radius: .3em; background: var(--article-card-soft); }
-.page :global(table) { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; }
+.page :global(.tableWrap) { width: 100%; max-width: 100%; overflow-x: auto; }
+.page :global(table) { display: table; width: 100%; max-width: 100%; border-collapse: collapse; table-layout: auto; }
 .page :global(th), .page :global(td) { padding: .7rem .85rem; border: 1px solid var(--article-border); text-align: start; vertical-align: top; }
 .page :global(th) { background: var(--article-card-soft); color: var(--color-text); font-weight: 700; }
 .page :global(img) { display: block; max-width: 100%; height: auto; }
@@ -290,6 +327,9 @@
 
 @media (max-width: 640px) {
     .page { width: min(100% - 1.25rem, var(--article-width)); padding-block: 1rem 3rem; }
+    .page :global(.articlePagination) { align-items: flex-start; padding: .8rem; }
+    .page :global(.paginationTools) { width: 100%; justify-content: space-between; }
+    .page :global(.paginationControls) { justify-content: center; }
     .page :global(.topicWrapper) { gap: 2.25rem; }
     .page :global(.topicWrapper > section:first-child) { min-height: 0; padding: 13rem 1rem 1rem; border-radius: 1rem; }
     .page :global(figure.blogHeroImage img) { object-position: center; }

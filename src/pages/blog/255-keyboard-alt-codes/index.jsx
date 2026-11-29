@@ -12,33 +12,104 @@ const ArchivedArticle = () => {
         const searchInput = article?.querySelector('.searchRow input[aria-label="Search Alt codes"]');
         const resetButton = article?.querySelector(".resetBtn");
         const chipRow = article?.querySelector(".chipRow");
+        const tableWrap = article?.querySelector(".tableWrap");
         const chips = Array.from(chipRow?.querySelectorAll(".chip") ?? []);
-        const rows = Array.from(article?.querySelectorAll(".tableWrap tbody tr") ?? []);
+        const rows = Array.from(tableWrap?.querySelectorAll("tbody tr") ?? []);
 
-        if (!article || !searchInput || !resetButton || !chipRow || !chips.length || !rows.length) {
+        if (!article || !searchInput || !resetButton || !chipRow || !tableWrap || !chips.length || !rows.length) {
             return undefined;
         }
 
         let selectedCategory = "All";
+        let currentPage = 1;
+        let pageSize = 25;
         const resultCount = document.createElement("p");
         resultCount.className = "altCodeResultCount";
         resultCount.setAttribute("role", "status");
         resultCount.setAttribute("aria-live", "polite");
         chipRow.insertAdjacentElement("afterend", resultCount);
 
+        const pagination = document.createElement("nav");
+        pagination.className = "articlePagination";
+        pagination.setAttribute("aria-label", "Alt code table pages");
+        pagination.innerHTML = `
+            <p class="paginationSummary" aria-live="polite"></p>
+            <div class="paginationTools">
+                <div class="paginationControls">
+                    <button class="paginationPrevious" type="button">Previous</button>
+                    <div class="paginationPages" role="group" aria-label="Choose a page"></div>
+                    <button class="paginationNext" type="button">Next</button>
+                </div>
+                <label class="paginationSizeLabel">Rows per page
+                    <select class="paginationSize" aria-label="Rows per page">
+                        <option value="10">10</option>
+                        <option value="25" selected>25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </label>
+            </div>`;
+        tableWrap.insertAdjacentElement("afterend", pagination);
+        const previousButton = pagination.querySelector(".paginationPrevious");
+        const nextButton = pagination.querySelector(".paginationNext");
+        const pagesContainer = pagination.querySelector(".paginationPages");
+        const pageSummary = pagination.querySelector(".paginationSummary");
+        const pageSizeSelect = pagination.querySelector(".paginationSize");
+
         const updateResults = () => {
             const query = searchInput.value.trim().toLocaleLowerCase();
-            let visibleCount = 0;
-
-            rows.forEach((row) => {
+            const matchingRows = rows.filter((row) => {
                 const rowCategory = row.querySelector(".groupTag")?.textContent.trim() || "";
                 const matchesCategory = selectedCategory === "All" || rowCategory === selectedCategory;
-                const matchesSearch = !query || row.textContent.toLocaleLowerCase().includes(query);
-                row.hidden = !(matchesCategory && matchesSearch);
-                if (!row.hidden) visibleCount += 1;
+                return matchesCategory && (!query || row.textContent.toLocaleLowerCase().includes(query));
             });
 
-            resultCount.textContent = `Showing ${visibleCount} of ${rows.length} codes`;
+            const pageCount = Math.max(1, Math.ceil(matchingRows.length / pageSize));
+            currentPage = Math.min(currentPage, pageCount);
+            const startIndex = (currentPage - 1) * pageSize;
+            const endIndex = Math.min(startIndex + pageSize, matchingRows.length);
+            const currentRows = new Set(matchingRows.slice(startIndex, endIndex));
+
+            rows.forEach((row) => {
+                row.hidden = !currentRows.has(row);
+            });
+
+            resultCount.textContent = `Showing ${matchingRows.length} of ${rows.length} codes`;
+            pageSummary.textContent = matchingRows.length
+                ? `Showing ${startIndex + 1}–${endIndex} of ${matchingRows.length}`
+                : "No matching codes";
+            previousButton.disabled = currentPage <= 1;
+            nextButton.disabled = currentPage >= pageCount;
+            pagesContainer.replaceChildren();
+
+            const pageNumbers = new Set([1, pageCount]);
+            for (let page = Math.max(1, currentPage - 2); page <= Math.min(pageCount, currentPage + 2); page += 1) {
+                pageNumbers.add(page);
+            }
+
+            let previousPageNumber = 0;
+            [...pageNumbers].sort((a, b) => a - b).forEach((pageNumber) => {
+                if (previousPageNumber && pageNumber - previousPageNumber > 1) {
+                    const ellipsis = document.createElement("span");
+                    ellipsis.className = "paginationEllipsis";
+                    ellipsis.setAttribute("aria-hidden", "true");
+                    ellipsis.textContent = "…";
+                    pagesContainer.append(ellipsis);
+                }
+
+                const pageButton = document.createElement("button");
+                pageButton.className = "paginationPageButton";
+                pageButton.type = "button";
+                pageButton.textContent = String(pageNumber);
+                pageButton.setAttribute("aria-label", `Page ${pageNumber}`);
+                pageButton.dataset.page = String(pageNumber);
+                if (pageNumber === currentPage) {
+                    pageButton.classList.add("active");
+                    pageButton.setAttribute("aria-current", "page");
+                }
+                pagesContainer.append(pageButton);
+                previousPageNumber = pageNumber;
+            });
         };
 
         chips.forEach((chip) => {
@@ -50,6 +121,7 @@ const ArchivedArticle = () => {
             if (!chip || !chipRow.contains(chip)) return;
 
             selectedCategory = chip.textContent.trim();
+            currentPage = 1;
             chips.forEach((item) => {
                 const isActive = item === chip;
                 item.classList.toggle("active", isActive);
@@ -61,6 +133,7 @@ const ArchivedArticle = () => {
         const handleReset = () => {
             searchInput.value = "";
             selectedCategory = "All";
+            currentPage = 1;
             chips.forEach((chip) => {
                 const isActive = chip.textContent.trim() === selectedCategory;
                 chip.classList.toggle("active", isActive);
@@ -111,18 +184,47 @@ const ArchivedArticle = () => {
             }
         };
 
-        searchInput.addEventListener("input", updateResults);
+        const handlePaginationClick = (event) => {
+            if (event.target.closest(".paginationPrevious")) {
+                currentPage = Math.max(1, currentPage - 1);
+            } else if (event.target.closest(".paginationNext")) {
+                currentPage += 1;
+            } else {
+                const pageButton = event.target.closest(".paginationPageButton");
+                if (!pageButton) return;
+                currentPage = Number(pageButton.dataset.page);
+            }
+            updateResults();
+        };
+
+        const handlePageSizeChange = () => {
+            pageSize = Number(pageSizeSelect.value);
+            currentPage = 1;
+            updateResults();
+        };
+
+        const handleSearchInput = () => {
+            currentPage = 1;
+            updateResults();
+        };
+
+        searchInput.addEventListener("input", handleSearchInput);
         chipRow.addEventListener("click", handleChipClick);
         resetButton.addEventListener("click", handleReset);
         article.addEventListener("click", handleCopy);
+        pagination.addEventListener("click", handlePaginationClick);
+        pageSizeSelect.addEventListener("change", handlePageSizeChange);
         updateResults();
 
         return () => {
-            searchInput.removeEventListener("input", updateResults);
+            searchInput.removeEventListener("input", handleSearchInput);
             chipRow.removeEventListener("click", handleChipClick);
             resetButton.removeEventListener("click", handleReset);
             article.removeEventListener("click", handleCopy);
+            pagination.removeEventListener("click", handlePaginationClick);
+            pageSizeSelect.removeEventListener("change", handlePageSizeChange);
             resultCount.remove();
+            pagination.remove();
         };
     }, []);
 
