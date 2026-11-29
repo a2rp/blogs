@@ -29,7 +29,7 @@ const prepareArticle = (html) => {
         rank: Number(card.querySelector(".rankBadge")?.textContent.match(/\d+/)?.[0] ?? index + 1),
         word: card.querySelector(".wordContent h3")?.textContent.trim() ?? "",
         meaning: card.querySelector(".tooltipCard p")?.innerHTML.trim() ?? "",
-        searchableText: card.textContent.toLocaleLowerCase(),
+        meaningText: card.querySelector(".tooltipCard p")?.textContent.toLocaleLowerCase() ?? "",
     }));
 
     const wordsCopy = wordSection.cloneNode(true);
@@ -115,7 +115,20 @@ const ArchivedArticle = () => {
         return <article className={styles.page} aria-label={post.title} dangerouslySetInnerHTML={{ __html: articleHtml }} />;
     }
 
-    const filteredWords = article.words.filter((word) => word.searchableText.includes(query.trim().toLocaleLowerCase()));
+    const searchTerm = query.trim().toLocaleLowerCase();
+    const searchTokens = searchTerm.split(/\s+/).filter(Boolean);
+    const filteredWords = article.words.filter((word) => {
+        if (!searchTokens.length) return true;
+
+        const rankMatches = /^\d+$/.test(searchTerm) && String(word.rank).includes(searchTerm);
+        const wordMatches = word.word.toLocaleLowerCase().startsWith(searchTerm);
+        const meaningTokens = word.meaningText.match(/[\p{L}\p{N}']+/gu) ?? [];
+        const meaningMatches = searchTokens.every((token) => meaningTokens.some((meaningToken) => (
+            token.length < 3 ? meaningToken === token : meaningToken.startsWith(token)
+        )));
+
+        return rankMatches || wordMatches || meaningMatches;
+    });
     const pageCount = Math.max(1, Math.ceil(filteredWords.length / pageSize));
     const currentPage = Math.min(requestedPage, pageCount);
     const startIndex = (currentPage - 1) * pageSize;
