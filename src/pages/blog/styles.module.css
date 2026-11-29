@@ -295,7 +295,7 @@
 .page :global(.termCard) { display: flex; align-items: flex-start; gap: .9rem; }
 .page :global(.termBody) { min-width: 0; }
 .page :global(.termBody h3) { margin-top: .15rem; }
-.page :global(.flowTop) { display: flex; align-items: center; gap: .75rem; margin-bottom: .85rem; }
+.page :global(.flowTop) { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .85rem; }
 .page :global(.flowIndex) { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 50%; background: var(--color-primary); color: var(--color-primary-contrast); font-weight: 800; }
 .page :global(.topicWrapper .stepNo), .page :global(.topicWrapper .stepNumber),
 .page :global(.topicWrapper .layerNumber), .page :global(.topicWrapper .ideaNumber) {
